@@ -97,6 +97,24 @@
       ]
     },
     {
+      "name": "The gas tenders nobody enters",
+      "url": "https://github.com/kate-solo/Procurement-Red-Flags-SQL",
+      "scene": "bidders",
+      "scene_text": "Three suppliers step up and bid for electricity; the three places in front of the gas flame stay empty",
+      "problem": "Asks why most public energy contracts in Ukraine are signed without competition.",
+      "result": "64%",
+      "means": "of gas contracts followed a tender that, according to the buyer, nobody entered.",
+      "note": "8,027 contracts of October 2025, read from the Ukrainian records. A flag is a reason to look, not proof of wrongdoing.",
+      "tools": [
+        "SQL",
+        "DuckDB",
+        "dbt"
+      ],
+      "fields": [
+        "SQL"
+      ]
+    },
+    {
       "name": "Which customers to keep",
       "url": "https://github.com/kate-solo/Insurance-Churn-Value-SQL",
       "scene": "leavers",

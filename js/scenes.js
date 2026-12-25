@@ -435,6 +435,28 @@ export const scenes = {
     };
   } },
 
+  // energy tenders: suppliers come and bid for electricity; the places in front of the gas flame stay empty
+  bidders: { still: 7.4, yaw: -0.16, look: [0, 1.6, 0], build(g) {
+    put(g, box(6.1, 0.28, 2.8, C.ink, 0.13), 0, 0.14, 0);
+    const drop = (r, h, color) => { const m = mesh(new T.LatheGeometry(range(25).map((i) => { const k = i / 24; return new T.Vector2(r * Math.sin(Math.PI * Math.pow(k, 0.62)) * (1 - 0.35 * k), h * k); }), 36), color, { emissive: color, emissiveIntensity: 0.25 }); return m; };
+    const [gas, power] = [['Gas', -1.55], ['Electricity', 1.45]].map(([w, x], i) => {
+      put(g, plate(w, i ? 1.9 : 1.1, 0.44, C.white, { size: 0.28, d: 0.07, r: 0.12 }), x, 0.32, 1.52);
+      put(g, box(1.5, 1.1, 1, i ? C.cobalt : C.coral, 0.16), x, 0.83, -0.7); put(g, box(1.7, 0.16, 1.2, C.white, 0.07), x, 1.44, -0.7);
+      range(3).forEach((k) => put(g, cyl(0.33, 0.06, C.lilac), x + (k - 1) * 0.8, 0.3, 0.55));
+      return put(g, group(), x, 1.52, -0.7);
+    });
+    const outer = put(gas, drop(0.52, 1.35, C.sky)), inner = put(gas, drop(0.27, 0.7, C.butter), 0, 0.02, 0.46);
+    put(power, cyl(0.24, 0.34, C.grey), 0, 0.17, 0); put(power, ball(0.52, C.butter, { emissive: 0xffc21f, emissiveIntensity: 0.4 }), 0, 0.8, 0);
+    const pegs = range(3).map((k) => { const m = put(g, group()); put(m, peg([C.butter, C.mint, C.sky][k])); const arm = put(m, group(), 0.2, 0.46, 0.05); put(arm, box(0.07, 0.5, 0.07, C.white, 0.03), 0, 0.25, 0); const disc = put(arm, cyl(0.17, 0.07, C.coral), 0, 0.56, 0); disc.rotation.x = Math.PI / 2; return { m, arm, x: 1.45 + (k - 1) * 0.8, at: 0.06 + k * 0.07, bid: 0.32 + k * 0.08 }; });
+    const ask = put(g, bubble('?', 0.8, 0.68, C.white, { size: 0.46 }), -0.55, 2.75, -0.3);
+    return (t) => {
+      const p = (t / 11) % 1, end = s(p, 0.92, 0.98);
+      pegs.forEach(({ m, arm, x, at, bid }) => { const k = s(p, at, at + 0.14), up = s(p, bid, bid + 0.04); m.position.set(lerp(2.9, x, k), 0.33 + 0.8 * arc(k) + 0.16 * arc(up), lerp(1.6, 0.55, k)); size(m, s(k, 0, 0.2) * (1 - end)); arm.rotation.z = -0.15 - 1.95 * (1 - up) + 0.06 * up * Math.sin(t * 3 + x); });
+      outer.scale.set(1 + 0.05 * Math.sin(t * 7), 1 + 0.07 * Math.sin(t * 5), 1); inner.scale.y = 1 + 0.12 * Math.sin(t * 8 + 1); outer.rotation.y = t * 0.6;
+      size(ask, pop(s(p, 0.56, 0.62)) * (1 - end)); ask.rotation.z = 0.08 * Math.sin(t * 3);
+    };
+  } },
+
   // the last screen: a letter lands in the box and the flag goes up
   post: { still: 4.6, yaw: -0.36, look: [0, 1.6, 0], build(g) {
     put(g, cyl(1.3, 0.2, C.white, 1.2), 0.7, 0.1, 0); put(g, box(0.3, 1.5, 0.3, C.white, 0.06), 0.7, 0.9, 0);
