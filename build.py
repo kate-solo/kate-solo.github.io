@@ -14,19 +14,20 @@ SUBJECTS = ["Finance and banking", "Customers"]
 
 
 def report(p):
-    """The real Power BI pages side by side, for the projects that have them."""
+    """The real dashboard pages side by side, for the projects that have them."""
     if "report" not in p:
         return ""
-    pages, name = p["report"]["pages"], escape(p["name"])
+    pages, tool, name = p["report"]["pages"], p["report"]["tool"], escape(p["name"])
+    width = p["report"].get("width", 2000)
     tabs = "".join(f'<button class="chip" type="button" aria-pressed="{str(n == 0).lower()}">{escape(page["name"])}</button>' for n, page in enumerate(pages))
     slides = ""
     for n, page in enumerate(pages, 1):
         picture = f"reports/{p['report']['picture']}-{n}"
         slides += f'''
-          <li><a href="{picture}-2000.webp"><img src="{picture}-1000.webp" srcset="{picture}-1000.webp 1000w, {picture}-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “{escape(page["name"])}”: {escape(page["says"])}" width="2000" height="1122" loading="lazy"></a></li>'''
+          <li><a href="{picture}-2000.webp"><img src="{picture}-1000.webp" srcset="{picture}-1000.webp 1000w, {picture}-2000.webp {width}w" sizes="(max-width: 90rem) 84vw, 1168px" alt="{tool} page “{escape(page["name"])}”: {escape(page["says"])}" width="{width}" height="{round(width * 0.561)}" loading="lazy"></a></li>'''
     return f"""
-      <div class="report" role="group" aria-label="Power BI report: {name}">
-        <div class="report__bar"><div class="chips" hidden>{tabs}</div><a href="{escape(p["url"])}#power-bi-report">Get the Power BI file<span class="sr">: {name}</span></a></div>
+      <div class="report" role="group" aria-label="{tool} pages: {name}">
+        <div class="report__bar"><div class="chips" hidden>{tabs}</div><a href="{escape(p["url"])}#{p["report"]["at"]}">Get the {tool} file<span class="sr">: {name}</span></a></div>
         <ul class="report__track">{slides}
         </ul>
       </div>"""
@@ -71,7 +72,7 @@ def filters(projects):
 
 def build():
     projects = json.loads((ROOT / "projects.json").read_text())
-    everything = projects["sql"] + projects["earlier"]
+    everything = projects["main"] + projects["earlier"]
     unknown = {f for p in everything for f in p["fields"]} - set(TOOLS + SUBJECTS)
     if unknown:
         sys.exit(f"unknown field {unknown}")
@@ -81,7 +82,7 @@ def build():
         count=len(everything),
         tally="\n".join(f'        <li><a href="#projects" data-show="{escape(f)}"><strong>{n}</strong> {escape(f)}</a></li>' for f, n in tally(everything, TOOLS)),
         filters=filters(everything),
-        sql=group(projects["sql"], colours),
+        main=group(projects["main"], colours),
         earlier=group(projects["earlier"], colours),
     )
 

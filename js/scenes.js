@@ -197,6 +197,28 @@ export const scenes = {
     };
   } },
 
+  // student habits: the more hours of study a day, the higher the pile and the score (45.6, 65.1, 81.3 and 97.4 points)
+  study: { still: 8, yaw: -0.14, look: [0, 1.75, 0], eye: [0, 4.4, 12.6], build(g) {
+    put(g, box(7.2, 0.28, 1.9, C.ink, 0.13), 0, 0.14, 0);
+    const X = (i) => -2.55 + i * 1.7, N = [5, 7, 8, 10], cover = [C.cobalt, C.coral, C.butter, C.mint, C.lilac];
+    const books = N.flatMap((n, i) => range(n).map((k) => {
+      const m = put(g, group()), w = 1.26 - 0.1 * ((k * 3 + i) % 3);
+      put(m, box(w, 0.19, 0.86, cover[(k * 2 + i) % 5], 0.05)); put(m, box(w - 0.1, 0.11, 0.05, C.white, 0.01), 0.02, 0, 0.42);
+      m.rotation.y = 0.16 * Math.sin(k * 2.3 + i); return { m, i, y: 0.38 + k * 0.195, at: 0.05 + (k / 10) * 0.55 };
+    }));
+    const readers = N.map((n, i) => {
+      const r = put(g, group()); put(r, peg([C.sky, C.lilac, C.butter, C.coral][i]));
+      const cap = put(r, group(), 0, 0.98, 0); put(cap, box(0.62, 0.06, 0.62, C.ink, 0.02)); put(cap, cyl(0.2, 0.14, C.ink), 0, -0.08, 0); put(cap, box(0.05, 0.24, 0.05, C.butter, 0.02), 0.3, -0.12, 0.3);
+      const score = put(r, plate(['45.6', '65.1', '81.3', '97.4'][i], 1.1, 0.5, C.white, { size: 0.34, d: 0.08, r: 0.14 }), 0, 1.5, 0);
+      put(g, plate(['under 2 h', '2 to 4 h', '4 to 6 h', '6 h or more'][i], 1.52, 0.42, C.white, { size: 0.25, d: 0.07, r: 0.12 }), X(i), 0.22, 1.08); return { r, n, score };
+    });
+    return (t) => {
+      const p = (t / 12) % 1, out = s(p, 0.92, 0.98), had = [0, 0, 0, 0], hop = [0, 0, 0, 0];
+      books.forEach(({ m, i, y, at }) => { const k = clamp((p - at) / 0.05); m.position.set(X(i), lerp(y, 0.2, out), -1.3 * (1 - k) ** 2); size(m, s(k, 0, 0.3)); m.visible = k > 0 && out < 0.97; had[i] += s(k, 0.1, 0.5); hop[i] = Math.max(hop[i], arc(k)); });
+      readers.forEach(({ r, n, score }, i) => { const h = lerp(had[i], 0, out); r.position.set(X(i), 0.29 + h * 0.195 + 0.24 * hop[i], 0); r.rotation.z = 0.04 * Math.sin(t * 1.6 + i); size(score, pop(s(p, 0.08 + n * 0.055, 0.14 + n * 0.055) * (1 - out))); });
+    };
+  } },
+
   // amazon sales: the price stacks end up far apart, the stars above them stay level (cables 4.15, irons 4.13, phones 4.1, TVs 4.21)
   prices: { still: 8.6, yaw: -0.14, look: [0, 1.85, 0], eye: [0, 4.5, 12.3], build(g) {
     const X = (i) => -2.55 + i * 1.7, N = [1, 1, 8, 13], rate = [4.15, 4.13, 4.1, 4.21]; put(g, box(7.1, 0.28, 1.7, C.ink, 0.13), 0, 0.14, 0);

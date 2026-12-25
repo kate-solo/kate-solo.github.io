@@ -1,5 +1,5 @@
 {
-  "sql": [
+  "main": [
     {
       "name": "Budgets that miss every year",
       "url": "https://github.com/kate-solo/Budget-vs-Actual-SQL",
@@ -22,6 +22,8 @@
         "Finance and banking"
       ],
       "report": {
+        "tool": "Power BI",
+        "at": "power-bi-report",
         "picture": "budget",
         "pages": [
           {
@@ -60,6 +62,8 @@
         "Finance and banking"
       ],
       "report": {
+        "tool": "Power BI",
+        "at": "power-bi-report",
         "picture": "loans",
         "pages": [
           {
@@ -100,6 +104,8 @@
       ],
       "wide": true,
       "report": {
+        "tool": "Power BI",
+        "at": "power-bi-report",
         "picture": "suppliers",
         "pages": [
           {
@@ -138,6 +144,8 @@
         "Customers"
       ],
       "report": {
+        "tool": "Power BI",
+        "at": "power-bi-report",
         "picture": "insurance",
         "pages": [
           {
@@ -177,6 +185,8 @@
         "Finance and banking"
       ],
       "report": {
+        "tool": "Power BI",
+        "at": "power-bi-report",
         "picture": "banks",
         "pages": [
           {
@@ -215,6 +225,8 @@
         "Power BI"
       ],
       "report": {
+        "tool": "Power BI",
+        "at": "power-bi-report",
         "picture": "power",
         "pages": [
           {
@@ -232,6 +244,76 @@
         ]
       },
       "wide": true
+    },
+    {
+      "name": "Why people quit",
+      "url": "https://github.com/kate-solo/HR-Attrition-Tableau",
+      "scene": "attrition",
+      "scene_text": "Two teams of nine: two people walk out of the unhappy one, one walks out of the happy one",
+      "problem": "Shows an HR team, in a Tableau dashboard, who leaves and what those people have in common.",
+      "result": "22.8%",
+      "means": "of the staff least satisfied with their job left, against 11.3% of the most satisfied.",
+      "note": "1,470 people in IBM’s HR sample data. Overtime shows an even wider gap: 30.5% against 10.4%. A link, not a proven cause.",
+      "tools": [
+        "Tableau",
+        "SQL",
+        "Python"
+      ],
+      "fields": [
+        "Tableau"
+      ],
+      "wide": true,
+      "report": {
+        "tool": "Tableau",
+        "at": "open-the-dashboard",
+        "width": 1598,
+        "picture": "attrition",
+        "pages": [
+          {
+            "name": "Overview",
+            "says": "16.1% of 1,470 people left; sales reps leave most often, and overtime goes with roughly three times the exit rate"
+          },
+          {
+            "name": "Drivers",
+            "says": "exits run higher with overtime in eight of nine roles, and low scores at work go with more exits"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Which habits go with good marks",
+      "url": "https://github.com/kate-solo/Student-Habits-Tableau",
+      "scene": "study",
+      "scene_text": "Four students in graduation caps rise on piles of books; more study hours, a higher pile and a higher score",
+      "problem": "Compares daily habits of students, in a Tableau dashboard, to see which ones go with better scores.",
+      "result": "97.4",
+      "means": "points is the average for 6 or more hours of study a day, against 45.6 for under 2 hours.",
+      "note": "1,000 students in a sample dataset. Sleep, exercise and attendance have weak links with the score. Links, not causes.",
+      "tools": [
+        "Tableau",
+        "SQL",
+        "Python"
+      ],
+      "wide": true,
+      "fields": [
+        "Tableau"
+      ],
+      "report": {
+        "tool": "Tableau",
+        "at": "open-the-dashboard",
+        "width": 1598,
+        "picture": "study",
+        "pages": [
+          {
+            "name": "Score",
+            "says": "study hours and exam score rise together, correlation +0.83; no other habit tracks the score as closely"
+          },
+          {
+            "name": "Habits",
+            "says": "less screen time goes with higher scores at every study level; diet, a job and internet matter little"
+          }
+        ]
+      }
     },
     {
       "name": "Payments that skip controls",
@@ -368,25 +450,6 @@
       "fields": [
         "Python",
         "Finance and banking"
-      ]
-    },
-    {
-      "name": "Why people quit",
-      "url": "https://github.com/kate-solo/bootcamp_data_analytics_portfolio/tree/main/project_4_tableau_ibm_hr_employee_attrition",
-      "link": "See the dashboard files",
-      "scene": "attrition",
-      "scene_text": "Two teams of nine: two people walk out of the unhappy one, one walks out of the happy one",
-      "problem": "Shows an HR team, in a Tableau dashboard, who leaves and what those people have in common.",
-      "result": "22.84%",
-      "means": "of the staff least satisfied with their job left, against 11.33% of the most satisfied.",
-      "note": "1,470 employees in IBM’s HR sample data. A link between the two, not a proven cause.",
-      "tools": [
-        "Tableau",
-        "Python",
-        "Pandas"
-      ],
-      "fields": [
-        "Tableau"
       ]
     },
     {

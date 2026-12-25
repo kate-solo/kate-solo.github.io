@@ -73,9 +73,9 @@ $tally
 $filters
     </div>
   </div>
-$sql
+$main
   <div class="container head head--small" id="earlier">
-    <h2>Earlier, in Python and Tableau</h2>
+    <h2>Earlier, in Python</h2>
   </div>
 $earlier
 </section>
@@ -104,7 +104,7 @@ const show = (field) => {
 };
 chips[0].parentElement.hidden = false;
 document.querySelectorAll('[data-show]').forEach((el) => el.addEventListener('click', () => show(el.dataset.show)));
-// the pages of a Power BI report: a name or a page that peeks in jumps to it, a swipe moves the mark
+// the pages of a dashboard: a name or a page that peeks in jumps to it, a swipe moves the mark
 document.querySelectorAll('.report').forEach((box) => {
   const track = box.querySelector('.report__track'), pages = [...track.children], tabs = [...box.querySelectorAll('.chip')];
   const at = (i) => Math.min(pages[i].offsetLeft - pages[0].offsetLeft, track.scrollWidth - track.clientWidth);

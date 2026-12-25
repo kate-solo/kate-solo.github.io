@@ -111,7 +111,7 @@ a { color: inherit; }
 .tile__in { display: grid; align-content: start; gap: var(--space-lg); width: 100%; max-width: calc(var(--container) / 2); height: 100%; padding: var(--space-lg) var(--gutter) var(--space-2xl); }
 .tile .scene { order: -1; }
 .tile .result strong { font-size: var(--text-result-tile); }
-/* the real Power BI pages, side by side under the toy; the next one peeks in, and the names above jump to it */
+/* the real dashboard pages, side by side under the toy; the next one peeks in, and the names above jump to it */
 .report { grid-column: 1 / -1; order: 1; display: grid; gap: var(--space-md); min-width: 0; }
 .report__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-lg); }
 .report__bar > a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
