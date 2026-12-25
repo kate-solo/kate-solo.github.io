@@ -59,6 +59,44 @@
       ]
     },
     {
+      "name": "Bank reconciliation without guessing",
+      "url": "https://github.com/kate-solo/Bank-Reconciliation-SQL",
+      "scene": "recon",
+      "scene_text": "Blocks fly out of a bank and a ledger and lock into nine pairs; the tenth pair does not fit and gets a question mark",
+      "problem": "Matches bank lines to ledger entries step by step, and leaves the doubtful ones to a person.",
+      "result": "90%",
+      "means": "of 16,492 bank lines matched automatically, with 0 wrong matches. The usual shortcut gets 12% of its matches wrong.",
+      "note": "Synthetic data, so every match could be checked. On 20 further data sets about one match in 5,516 was wrong.",
+      "tools": [
+        "SQL",
+        "DuckDB",
+        "dbt"
+      ],
+      "fields": [
+        "SQL",
+        "Finance and banking"
+      ]
+    },
+    {
+      "name": "When big customers pay late",
+      "url": "https://github.com/kate-solo/Supplier-Payment-Risk-SQL",
+      "scene": "payer",
+      "scene_text": "Three stacks of days for one payer: 49 days before, suddenly 29, then 50 again",
+      "problem": "Looks for the sign that a large UK company will soon pay its suppliers later.",
+      "result": "22%",
+      "means": "of companies that suddenly pay 10 or more days faster slow down again in their next report. The average risk is 5.3%.",
+      "note": "117,456 reports from 10,351 companies. My yearly medians equal the official ones in 7 of 8 years.",
+      "tools": [
+        "SQL",
+        "DuckDB",
+        "dbt"
+      ],
+      "fields": [
+        "SQL",
+        "Finance and banking"
+      ]
+    },
+    {
       "name": "Which customers to keep",
       "url": "https://github.com/kate-solo/Insurance-Churn-Value-SQL",
       "scene": "leavers",

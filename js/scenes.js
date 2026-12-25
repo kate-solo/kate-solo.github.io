@@ -402,6 +402,39 @@ export const scenes = {
     };
   } },
 
+  // bank reconciliation: ten bank lines meet their ledger entries; nine pairs lock, the tenth is left for a person
+  recon: { still: 7.6, yaw: -0.16, look: [0, 1.6, 0], build(g) {
+    put(g, box(7, 0.26, 2.2, C.white, 0.12), 0, 0.13, 0);
+    [['Bank', C.cobalt, -2.75], ['Ledger', C.coral, 2.75]].forEach(([w, color, x]) => { put(g, box(1.1, 2.3, 1.3, color, 0.18), x, 1.4, -0.1); put(g, plate(w, 1.06, 0.44, C.white, { size: w.length > 4 ? 0.26 : 0.3, d: 0.07, r: 0.1 }), x, 1.75, 0.62); });
+    const tone = [C.butter, C.mint, C.lilac, C.sky], pairs = range(10).map((i) => {
+      const a = put(g, box(0.62, 0.3, 0.7, tone[i % 4], 0.08)), b = put(g, box(0.62, 0.3, 0.7, i === 9 ? C.white : tone[i % 4], 0.08));
+      const knob = put(a, cyl(0.1, 0.16, tone[i % 4]), 0.36, 0, 0); knob.rotation.z = Math.PI / 2; return { a, b, x: i === 9 ? 0 : -0.78 + (i % 2) * 1.56, y: 0.43 + Math.floor(i / 2) * 0.36, at: 0.05 + i * 0.055, odd: i === 9 };
+    });
+    const ask = put(g, bubble('?', 0.8, 0.68, C.butter, { size: 0.46 }), 0, 3.3, 0.2);
+    return (t) => {
+      const p = (t / 11) % 1, end = s(p, 0.92, 0.98);
+      pairs.forEach(({ a, b, x, y, at, odd }) => {
+        const k = s(p, at, at + 0.1), hop = 0.9 * arc(k), gap = odd ? 0.5 : 0.31;
+        if (odd) { a.position.set(lerp(-2.3, x - gap, k), lerp(1.4, 2.42, k) + hop * 0.4, 0.15 + 0.4 * arc(k)); b.position.set(lerp(2.3, x + gap, k), lerp(1.4, 2.42, k) + hop * 0.4, 0.15 + 0.4 * arc(k)); a.rotation.z = 0.12 * k * Math.sin(t * 6); b.rotation.z = -a.rotation.z; } else { a.position.set(lerp(-2.3, x - gap, k), lerp(1.4, y, k) + hop, 0.15 + 0.5 * arc(k)); b.position.set(lerp(2.3, x + gap, k), lerp(1.4, y, k) + hop, 0.15 + 0.5 * arc(k)); }
+        for (const m of [a, b]) size(m, s(k, 0, 0.12) * (1 - end));
+      });
+      size(ask, pop(s(p, 0.7, 0.76)) * (1 - end)); ask.rotation.z = 0.08 * Math.sin(t * 3);
+    };
+  } },
+
+  // supplier payments: one payer in three reports, 49 days, then suddenly 29, then 50 again (one block is five days)
+  payer: { still: 7.8, yaw: -0.16, look: [0, 1.7, 0], build(g) {
+    put(g, box(6.6, 0.28, 1.8, C.ink, 0.13), 0, 0.14, 0); const X = [-2, 0, 2], N = [49, 29, 50];
+    ['Before', 'Suddenly', 'Next'].forEach((w, i) => put(g, plate(w, i === 1 ? 1.5 : 1.24, 0.44, C.white, { size: 0.27, d: 0.07, r: 0.12 }), X[i], 0.24, 1.02));
+    const days = N.flatMap((n, i) => range(Math.round(n / 5)).map((k) => ({ m: put(g, box(1.1, 0.22, 0.9, i === 1 ? (k % 2 ? C.white : C.mint) : k % 2 ? C.white : C.coral, 0.07), X[i], 0, 0), y: 0.4 + k * 0.235, at: 0.05 + i * 0.24 + k * 0.014 })));
+    const flags = N.map((n, i) => put(g, plate(n + ' days', 1.3, 0.5, C.butter, { size: 0.3, d: 0.1, r: 0.14 }), X[i], 0.4 + Math.round(n / 5) * 0.235 + 0.3, 0));
+    return (t) => {
+      const p = (t / 11) % 1, end = s(p, 0.92, 0.98);
+      days.forEach(({ m, y, at }) => { const k = clamp((p - at) / 0.05); m.position.y = lerp(y + 0.9 * (1 - k * k), 0.2, end); size(m, s(k, 0, 0.3)); m.visible = k > 0 && end < 0.97; });
+      flags.forEach((f, i) => { size(f, pop(s(p, 0.2 + i * 0.24, 0.25 + i * 0.24)) * (1 - end)); f.rotation.z = 0.05 * Math.sin(t * 2.2 + i); });
+    };
+  } },
+
   // the last screen: a letter lands in the box and the flag goes up
   post: { still: 4.6, yaw: -0.36, look: [0, 1.6, 0], build(g) {
     put(g, cyl(1.3, 0.2, C.white, 1.2), 0.7, 0.1, 0); put(g, box(0.3, 1.5, 0.3, C.white, 0.06), 0.7, 0.9, 0);
