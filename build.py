@@ -14,13 +14,22 @@ SUBJECTS = ["Finance and banking", "Customers"]
 
 
 def report(p):
-    """The real Power BI page, for the projects that have one."""
+    """The real Power BI pages side by side, for the projects that have them."""
     if "report" not in p:
         return ""
-    picture = f"reports/{p['report']}"
-    sizes = "(max-width: 64rem) 94vw, 1328px" if p.get("wide") else "(max-width: 48rem) 92vw, (max-width: 90rem) 44vw, 608px"
+    pages, name = p["report"]["pages"], escape(p["name"])
+    tabs = "".join(f'<button class="chip" type="button" aria-pressed="{str(n == 0).lower()}">{escape(page["name"])}</button>' for n, page in enumerate(pages))
+    slides = ""
+    for n, page in enumerate(pages, 1):
+        picture = f"reports/{p['report']['picture']}-{n}"
+        slides += f'''
+          <li><a href="{picture}-2000.webp"><img src="{picture}-1000.webp" srcset="{picture}-1000.webp 1000w, {picture}-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “{escape(page["name"])}”: {escape(page["says"])}" width="2000" height="1122" loading="lazy"></a></li>'''
     return f"""
-      <a class="report" href="{escape(p["url"])}#power-bi-report"><img src="{picture}-1000.webp" srcset="{picture}-1000.webp 1000w, {picture}-2000.webp 2000w" sizes="{sizes}" alt="{escape(p["report_text"])}" width="2000" height="1122" loading="lazy"><span>See the Power BI report</span></a>"""
+      <div class="report" role="group" aria-label="Power BI report: {name}">
+        <div class="report__bar"><div class="chips" hidden>{tabs}</div><a href="{escape(p["url"])}#power-bi-report">Get the Power BI file<span class="sr">: {name}</span></a></div>
+        <ul class="report__track">{slides}
+        </ul>
+      </div>"""
 
 
 def project(p, colour):

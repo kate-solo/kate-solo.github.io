@@ -111,13 +111,18 @@ a { color: inherit; }
 .tile__in { display: grid; align-content: start; gap: var(--space-lg); width: 100%; max-width: calc(var(--container) / 2); height: 100%; padding: var(--space-lg) var(--gutter) var(--space-2xl); }
 .tile .scene { order: -1; }
 .tile .result strong { font-size: var(--text-result-tile); }
-/* the real Power BI page under its toy; in a tile it sits at the bottom, so two neighbours line up */
-.report { display: grid; gap: var(--space-sm); min-width: 0; font-weight: 700; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
-.report img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); box-shadow: 0 24px 40px -24px var(--color-shade); }
-.report:hover { text-decoration-thickness: 4px; }
-.band .report { grid-column: 1 / -1; }
-.tile__in:has(.report) { grid-template-rows: auto 1fr auto; }
-.tile .band__text { align-content: start; }
+/* the real Power BI pages, side by side under the toy; the next one peeks in, and the names above jump to it */
+.report { grid-column: 1 / -1; order: 1; display: grid; gap: var(--space-md); min-width: 0; }
+.report__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-lg); }
+.report__bar > a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
+.report__bar > a:hover { text-decoration-thickness: 4px; }
+.report__track { display: flex; gap: var(--space-md); margin: 0; padding: 0; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.report__track::-webkit-scrollbar { display: none; }
+.report__track li { flex: 0 0 88%; min-width: 0; scroll-snap-align: start; }
+.report__track li:last-child { scroll-snap-align: end; }
+.report__track a { display: block; border-radius: var(--radius-card); }
+.report__track a:focus-visible { outline-offset: -3px; }
+.report__track img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); }
 /* counted among the visible ones only, so a filtered page keeps its edges; a last one alone takes the whole row */
 .tile:nth-child(odd of :not([hidden])) .tile__in { margin-left: auto; }
 .tile:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) { grid-column: 1 / -1; }
@@ -129,6 +134,10 @@ a { color: inherit; }
 .close__text { display: grid; gap: var(--space-lg); }
 .close small { grid-column: 1 / -1; font-size: var(--text-note); }
 
+@media (min-width: 64.01rem) {
+  .band:nth-child(even) .band__in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .band:nth-child(even) .scene { order: -1; }
+}
 @media (max-width: 64rem) {
   :root { --gutter: 32px; --space-3xl: 72px; }
   .record, .band__in, .close .container { grid-template-columns: minmax(0, 1fr); }
@@ -141,6 +150,9 @@ a { color: inherit; }
   .tiles { grid-template-columns: minmax(0, 1fr); }
   .tile:nth-child(n) .tile__in { max-width: none; margin-inline: 0; padding-block: var(--space-xl) var(--space-2xl); }
   .chip { padding: 0 var(--space-md); }
+  .report__bar { display: contents; }
+  .report__bar .chip { padding: 0 var(--space-sm); font-size: 1rem; }
+  .report__bar > a { order: 1; justify-self: start; }
   :root { --gutter: 20px; --space-3xl: 56px; --space-2xl: 48px; }
   .nav .nav__link { display: none; }
   .hero { min-height: 0; }
@@ -153,7 +165,7 @@ a { color: inherit; }
 @media (max-width: 23rem) { .nav nav { gap: var(--space-xs); } .nav__name { font-size: 1.1875rem; } .pause { min-width: 8em; padding: 0 var(--space-xs); font-size: 0.9375rem; } }
 @media (prefers-reduced-motion: reduce) {
   .pause { display: none; }
-  html { scroll-behavior: auto; }
+  html, .report__track { scroll-behavior: auto; }
   .btn, .pause { transition: none; }
   .btn:hover, .btn:active, .pause:active { transform: none; }
 }

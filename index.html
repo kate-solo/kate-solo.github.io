@@ -132,13 +132,18 @@ a { color: inherit; }
 .tile__in { display: grid; align-content: start; gap: var(--space-lg); width: 100%; max-width: calc(var(--container) / 2); height: 100%; padding: var(--space-lg) var(--gutter) var(--space-2xl); }
 .tile .scene { order: -1; }
 .tile .result strong { font-size: var(--text-result-tile); }
-/* the real Power BI page under its toy; in a tile it sits at the bottom, so two neighbours line up */
-.report { display: grid; gap: var(--space-sm); min-width: 0; font-weight: 700; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
-.report img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); box-shadow: 0 24px 40px -24px var(--color-shade); }
-.report:hover { text-decoration-thickness: 4px; }
-.band .report { grid-column: 1 / -1; }
-.tile__in:has(.report) { grid-template-rows: auto 1fr auto; }
-.tile .band__text { align-content: start; }
+/* the real Power BI pages, side by side under the toy; the next one peeks in, and the names above jump to it */
+.report { grid-column: 1 / -1; order: 1; display: grid; gap: var(--space-md); min-width: 0; }
+.report__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-lg); }
+.report__bar > a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
+.report__bar > a:hover { text-decoration-thickness: 4px; }
+.report__track { display: flex; gap: var(--space-md); margin: 0; padding: 0; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.report__track::-webkit-scrollbar { display: none; }
+.report__track li { flex: 0 0 88%; min-width: 0; scroll-snap-align: start; }
+.report__track li:last-child { scroll-snap-align: end; }
+.report__track a { display: block; border-radius: var(--radius-card); }
+.report__track a:focus-visible { outline-offset: -3px; }
+.report__track img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); }
 /* counted among the visible ones only, so a filtered page keeps its edges; a last one alone takes the whole row */
 .tile:nth-child(odd of :not([hidden])) .tile__in { margin-left: auto; }
 .tile:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) { grid-column: 1 / -1; }
@@ -150,6 +155,10 @@ a { color: inherit; }
 .close__text { display: grid; gap: var(--space-lg); }
 .close small { grid-column: 1 / -1; font-size: var(--text-note); }
 
+@media (min-width: 64.01rem) {
+  .band:nth-child(even) .band__in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .band:nth-child(even) .scene { order: -1; }
+}
 @media (max-width: 64rem) {
   :root { --gutter: 32px; --space-3xl: 72px; }
   .record, .band__in, .close .container { grid-template-columns: minmax(0, 1fr); }
@@ -162,6 +171,9 @@ a { color: inherit; }
   .tiles { grid-template-columns: minmax(0, 1fr); }
   .tile:nth-child(n) .tile__in { max-width: none; margin-inline: 0; padding-block: var(--space-xl) var(--space-2xl); }
   .chip { padding: 0 var(--space-md); }
+  .report__bar { display: contents; }
+  .report__bar .chip { padding: 0 var(--space-sm); font-size: 1rem; }
+  .report__bar > a { order: 1; justify-self: start; }
   :root { --gutter: 20px; --space-3xl: 56px; --space-2xl: 48px; }
   .nav .nav__link { display: none; }
   .hero { min-height: 0; }
@@ -174,7 +186,7 @@ a { color: inherit; }
 @media (max-width: 23rem) { .nav nav { gap: var(--space-xs); } .nav__name { font-size: 1.1875rem; } .pause { min-width: 8em; padding: 0 var(--space-xs); font-size: 0.9375rem; } }
 @media (prefers-reduced-motion: reduce) {
   .pause { display: none; }
-  html { scroll-behavior: auto; }
+  html, .report__track { scroll-behavior: auto; }
   .btn, .pause { transition: none; }
   .btn:hover, .btn:active, .pause:active { transform: none; }
 }
@@ -207,7 +219,7 @@ a { color: inherit; }
       </div>
       <ul class="tally" aria-label="Projects by tool">
         <li><a href="#projects" data-show="SQL"><strong>12</strong> SQL</a></li>
-        <li><a href="#projects" data-show="Power BI"><strong>5</strong> Power BI</a></li>
+        <li><a href="#projects" data-show="Power BI"><strong>6</strong> Power BI</a></li>
         <li><a href="#projects" data-show="Python"><strong>4</strong> Python</a></li>
         <li><a href="#projects" data-show="Tableau"><strong>1</strong> Tableau</a></li>
       </ul>
@@ -235,7 +247,7 @@ a { color: inherit; }
     <div class="chips" role="group" aria-label="Show projects" hidden>
       <button class="chip" type="button" data-show="All" aria-pressed="true">All <span>17</span></button>
       <button class="chip" type="button" data-show="SQL" aria-pressed="false">SQL <span>12</span></button>
-      <button class="chip" type="button" data-show="Power BI" aria-pressed="false">Power BI <span>5</span></button>
+      <button class="chip" type="button" data-show="Power BI" aria-pressed="false">Power BI <span>6</span></button>
       <button class="chip" type="button" data-show="Python" aria-pressed="false">Python <span>4</span></button>
       <button class="chip" type="button" data-show="Tableau" aria-pressed="false">Tableau <span>1</span></button>
       <button class="chip" type="button" data-show="Finance and banking" aria-pressed="false">Finance and banking <span>9</span></button>
@@ -253,12 +265,18 @@ a { color: inherit; }
         <a class="btn btn--primary" href="https://github.com/kate-solo/Budget-vs-Actual-SQL">See the code<span class="sr">: Budgets that miss every year</span></a>
       </div>
       <div class="scene" data-scene="darts" role="img" aria-label="Three darts marked 2023, 2024 and 2025 all land on the same side of the bullseye"><img src="posters/darts.webp" alt="" width="1200" height="800" loading="lazy"></div>
-      <a class="report" href="https://github.com/kate-solo/Budget-vs-Actual-SQL#power-bi-report"><img src="reports/budget-1000.webp" srcset="reports/budget-1000.webp 1000w, reports/budget-2000.webp 2000w" sizes="(max-width: 64rem) 94vw, 1328px" alt="Budget report, page “Repeat misses”: 40% of the spending budget missed the same way three years in a row, with bars per policy area" width="2000" height="1122" loading="lazy"><span>See the Power BI report</span></a>
+      <div class="report" role="group" aria-label="Power BI report: Budgets that miss every year">
+        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Year end</button><button class="chip" type="button" aria-pressed="false">Cost types</button><button class="chip" type="button" aria-pressed="false">Repeat misses</button></div><a href="https://github.com/kate-solo/Budget-vs-Actual-SQL#power-bi-report">Get the Power BI file<span class="sr">: Budgets that miss every year</span></a></div>
+        <ul class="report__track">
+          <li><a href="reports/budget-1-2000.webp"><img src="reports/budget-1-1000.webp" srcset="reports/budget-1-1000.webp 1000w, reports/budget-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Year end”: Costs ended 6.6% over budget; extra income more than covered it" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/budget-2-2000.webp"><img src="reports/budget-2-1000.webp" srcset="reports/budget-2-1000.webp 1000w, reports/budget-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Cost types”: Hired staff leads: actual is about three times the budget every year" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/budget-3-2000.webp"><img src="reports/budget-3-1000.webp" srcset="reports/budget-3-1000.webp 1000w, reports/budget-3-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Repeat misses”: 40% of the spending budget missed the same way three years in a row" width="2000" height="1122" loading="lazy"></a></li>
+        </ul>
+      </div>
     </div>
   </article>
-<div class="tiles">
-  <article class="tile tone-2" data-fields="SQL|Power BI|Finance and banking">
-    <div class="tile__in">
+  <article class="band tone-2" data-fields="SQL|Power BI|Finance and banking">
+    <div class="band__in">
       <div class="band__text">
         <h3>Which loan years went bad</h3>
         <p class="lead">Compares lending years at the same loan age, because young loans always look safe.</p>
@@ -268,11 +286,39 @@ a { color: inherit; }
         <a class="btn btn--primary" href="https://github.com/kate-solo/Loan-Vintage-Risk-SQL">See the code<span class="sr">: Which loan years went bad</span></a>
       </div>
       <div class="scene" data-scene="vintage" role="img" aria-label="Three stacks of written-off coins for 2011, 2020 and 2023 grow while a board counts to 36 months; 2023 ends highest"><img src="posters/vintage.webp" alt="" width="1200" height="800" loading="lazy"></div>
-      <a class="report" href="https://github.com/kate-solo/Loan-Vintage-Risk-SQL#power-bi-report"><img src="reports/loans-1000.webp" srcset="reports/loans-1000.webp 1000w, reports/loans-2000.webp 2000w" sizes="(max-width: 48rem) 92vw, (max-width: 90rem) 44vw, 608px" alt="Loan report, page “Vintages”: loss lines per lending year at the same loan age, with 2023 on top at 36 months" width="2000" height="1122" loading="lazy"><span>See the Power BI report</span></a>
+      <div class="report" role="group" aria-label="Power BI report: Which loan years went bad">
+        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Vintages</button><button class="chip" type="button" aria-pressed="false">Segments</button><button class="chip" type="button" aria-pressed="false">Early signs</button></div><a href="https://github.com/kate-solo/Loan-Vintage-Risk-SQL#power-bi-report">Get the Power BI file<span class="sr">: Which loan years went bad</span></a></div>
+        <ul class="report__track">
+          <li><a href="reports/loans-1-2000.webp"><img src="reports/loans-1-1000.webp" srcset="reports/loans-1-1000.webp 1000w, reports/loans-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Vintages”: Measured at the same age, 2023 is the worst year, not one of the best" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/loans-2-2000.webp"><img src="reports/loans-2-1000.webp" srcset="reports/loans-2-1000.webp 1000w, reports/loans-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Segments”: 2023 is about twice as bad in every loan size, so the mix does not explain it" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/loans-3-2000.webp"><img src="reports/loans-3-1000.webp" srcset="reports/loans-3-1000.webp 1000w, reports/loans-3-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Early signs”: Early losses are a poor alarm for a whole year, but point well to risky segments" width="2000" height="1122" loading="lazy"></a></li>
+        </ul>
+      </div>
     </div>
   </article>
-  <article class="tile tone-3" data-fields="SQL|Power BI|Customers">
-    <div class="tile__in">
+  <article class="band tone-3" data-fields="SQL|Power BI|Finance and banking">
+    <div class="band__in">
+      <div class="band__text">
+        <h3>When big customers pay late</h3>
+        <p class="lead">Looks for the sign that a large UK company will soon pay its suppliers later.</p>
+        <p class="result"><strong>22%</strong> of companies that suddenly pay 10 or more days faster slow down again in their next report. The average risk is 5.3%.</p>
+        <p class="note">Counted on the reports since 2022; over all years it is 21.4%. 117,456 reports from 10,351 companies, and my yearly medians equal the official ones in 7 of 8 years.</p>
+        <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/Supplier-Payment-Risk-SQL">See the code<span class="sr">: When big customers pay late</span></a>
+      </div>
+      <div class="scene" data-scene="payer" role="img" aria-label="Three stacks of days for one payer: 49 days before, suddenly 29, then 50 again"><img src="posters/payer.webp" alt="" width="1200" height="800" loading="lazy"></div>
+      <div class="report" role="group" aria-label="Power BI report: When big customers pay late">
+        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Speed</button><button class="chip" type="button" aria-pressed="false">Sectors</button><button class="chip" type="button" aria-pressed="false">Warning signs</button></div><a href="https://github.com/kate-solo/Supplier-Payment-Risk-SQL#power-bi-report">Get the Power BI file<span class="sr">: When big customers pay late</span></a></div>
+        <ul class="report__track">
+          <li><a href="reports/suppliers-1-2000.webp"><img src="reports/suppliers-1-1000.webp" srcset="reports/suppliers-1-1000.webp 1000w, reports/suppliers-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Speed”: The typical payment time fell from 35 days in 2018 to 32 in 2025, but the slowest tenth still needs 57" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/suppliers-2-2000.webp"><img src="reports/suppliers-2-1000.webp" srcset="reports/suppliers-2-1000.webp 1000w, reports/suppliers-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Sectors”: Manufacturing still takes 45 days, exactly as in 2018; construction went from 40 to 33" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/suppliers-3-2000.webp"><img src="reports/suppliers-3-1000.webp" srcset="reports/suppliers-3-1000.webp 1000w, reports/suppliers-3-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Warning signs”: About one in five companies that suddenly pay 10 or more days faster slow down again in the next report" width="2000" height="1122" loading="lazy"></a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="band tone-4" data-fields="SQL|Power BI|Customers">
+    <div class="band__in">
       <div class="band__text">
         <h3>Which customers to keep</h3>
         <p class="lead">Checks whether the car insurance customers who left had brought in money.</p>
@@ -282,11 +328,18 @@ a { color: inherit; }
         <a class="btn btn--primary" href="https://github.com/kate-solo/Insurance-Churn-Value-SQL">See the code<span class="sr">: Which customers to keep</span></a>
       </div>
       <div class="scene" data-scene="leavers" role="img" aria-label="People walk out through a door; most carry a plus coin, about one in four a minus"><img src="posters/leavers.webp" alt="" width="1200" height="800" loading="lazy"></div>
-      <a class="report" href="https://github.com/kate-solo/Insurance-Churn-Value-SQL#power-bi-report"><img src="reports/insurance-1000.webp" srcset="reports/insurance-1000.webp 1000w, reports/insurance-2000.webp 2000w" sizes="(max-width: 48rem) 92vw, (max-width: 90rem) 44vw, 608px" alt="Insurance report, page “Overview”: about one leaver in four had cost more than they paid, for agents and brokers alike" width="2000" height="1122" loading="lazy"><span>See the Power BI report</span></a>
+      <div class="report" role="group" aria-label="Power BI report: Which customers to keep">
+        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Overview</button><button class="chip" type="button" aria-pressed="false">Who leaves</button><button class="chip" type="button" aria-pressed="false">Decision</button></div><a href="https://github.com/kate-solo/Insurance-Churn-Value-SQL#power-bi-report">Get the Power BI file<span class="sr">: Which customers to keep</span></a></div>
+        <ul class="report__track">
+          <li><a href="reports/insurance-1-2000.webp"><img src="reports/insurance-1-1000.webp" srcset="reports/insurance-1-1000.webp 1000w, reports/insurance-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Overview”: About one leaver in four had cost more than they paid" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/insurance-2-2000.webp"><img src="reports/insurance-2-1000.webp" srcset="reports/insurance-2-1000.webp 1000w, reports/insurance-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Who leaves”: Broker customers leave more often and bring less" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/insurance-3-2000.webp"><img src="reports/insurance-3-1000.webp" srcset="reports/insurance-3-1000.webp 1000w, reports/insurance-3-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Decision”: Start with long-standing broker customers" width="2000" height="1122" loading="lazy"></a></li>
+        </ul>
+      </div>
     </div>
   </article>
-  <article class="tile tone-4" data-fields="SQL|Power BI|Finance and banking">
-    <div class="tile__in">
+  <article class="band tone-5" data-fields="SQL|Power BI|Finance and banking">
+    <div class="band__in">
       <div class="band__text">
         <h3>Where bank loans get worse</h3>
         <p class="lead">Looks behind the healthy European average for the loans that are getting worse.</p>
@@ -296,11 +349,18 @@ a { color: inherit; }
         <a class="btn btn--primary" href="https://github.com/kate-solo/EU-Bank-Health-SQL">See the code<span class="sr">: Where bank loans get worse</span></a>
       </div>
       <div class="scene" data-scene="banks" role="img" aria-label="A lens moves over a board of 49 columns and three of them rise"><img src="posters/banks.webp" alt="" width="1200" height="800" loading="lazy"></div>
-      <a class="report" href="https://github.com/kate-solo/EU-Bank-Health-SQL#power-bi-report"><img src="reports/banks-1000.webp" srcset="reports/banks-1000.webp 1000w, reports/banks-2000.webp 2000w" sizes="(max-width: 48rem) 92vw, (max-width: 90rem) 44vw, 608px" alt="Bank report, page “Getting worse”: change per country and loan type, with small company loans in France, Germany and Austria marked" width="2000" height="1122" loading="lazy"><span>See the Power BI report</span></a>
+      <div class="report" role="group" aria-label="Power BI report: Where bank loans get worse">
+        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Europe</button><button class="chip" type="button" aria-pressed="false">Getting worse</button><button class="chip" type="button" aria-pressed="false">Drill down</button></div><a href="https://github.com/kate-solo/EU-Bank-Health-SQL#power-bi-report">Get the Power BI file<span class="sr">: Where bank loans get worse</span></a></div>
+        <ul class="report__track">
+          <li><a href="reports/banks-1-2000.webp"><img src="reports/banks-1-1000.webp" srcset="reports/banks-1-1000.webp 1000w, reports/banks-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Europe”: On average the banks look healthy and stable" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/banks-2-2000.webp"><img src="reports/banks-2-1000.webp" srcset="reports/banks-2-1000.webp 1000w, reports/banks-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Getting worse”: Behind the average, small company loans in France got worse every quarter" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/banks-3-2000.webp"><img src="reports/banks-3-1000.webp" srcset="reports/banks-3-1000.webp 1000w, reports/banks-3-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Drill down”: Is it a trend across banks, or one bank? French small company loans, bank by bank" width="2000" height="1122" loading="lazy"></a></li>
+        </ul>
+      </div>
     </div>
   </article>
-  <article class="tile tone-5" data-fields="SQL|Power BI">
-    <div class="tile__in">
+  <article class="band tone-6" data-fields="SQL|Power BI">
+    <div class="band__in">
       <div class="band__text">
         <h3>What a wrong forecast is worth</h3>
         <p class="lead">Prices the errors in Germany’s wind and solar forecasts, hour by hour.</p>
@@ -310,10 +370,18 @@ a { color: inherit; }
         <a class="btn btn--primary" href="https://github.com/kate-solo/Power-Price-Forecast-SQL">See the code<span class="sr">: What a wrong forecast is worth</span></a>
       </div>
       <div class="scene" data-scene="wind" role="img" aria-label="Wind turbines turn; glass forecast bars stand over shorter real ones; the gap is larger at noon, but more coins pile up in the evening"><img src="posters/wind.webp" alt="" width="1200" height="800" loading="lazy"></div>
-      <a class="report" href="https://github.com/kate-solo/Power-Price-Forecast-SQL#power-bi-report"><img src="reports/power-1000.webp" srcset="reports/power-1000.webp 1000w, reports/power-2000.webp 2000w" sizes="(max-width: 48rem) 92vw, (max-width: 90rem) 44vw, 608px" alt="Power report, page “Overview”: the forecast is off by about 7%, with its value per year and per month" width="2000" height="1122" loading="lazy"><span>See the Power BI report</span></a>
+      <div class="report" role="group" aria-label="Power BI report: What a wrong forecast is worth">
+        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Overview</button><button class="chip" type="button" aria-pressed="false">Time of day</button><button class="chip" type="button" aria-pressed="false">Below zero</button></div><a href="https://github.com/kate-solo/Power-Price-Forecast-SQL#power-bi-report">Get the Power BI file<span class="sr">: What a wrong forecast is worth</span></a></div>
+        <ul class="report__track">
+          <li><a href="reports/power-1-2000.webp"><img src="reports/power-1-1000.webp" srcset="reports/power-1-1000.webp 1000w, reports/power-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Overview”: The forecast is off by about 7%, worth over a billion euros a year" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/power-2-2000.webp"><img src="reports/power-2-1000.webp" srcset="reports/power-2-1000.webp 1000w, reports/power-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Time of day”: The miss is largest at midday, but worth most in the evening" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/power-3-2000.webp"><img src="reports/power-3-1000.webp" srcset="reports/power-3-1000.webp 1000w, reports/power-3-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Below zero”: Offshore wind is hardest to forecast, and negative prices are a separate story" width="2000" height="1122" loading="lazy"></a></li>
+        </ul>
+      </div>
     </div>
   </article>
-  <article class="tile tone-6" data-fields="SQL|Finance and banking">
+<div class="tiles">
+  <article class="tile tone-1" data-fields="SQL|Finance and banking">
     <div class="tile__in">
       <div class="band__text">
         <h3>Payments that skip controls</h3>
@@ -326,7 +394,7 @@ a { color: inherit; }
       <div class="scene" data-scene="match" role="img" aria-label="Blocks marked Order, Goods and Invoice click together under a tick; once the goods are missing and a cross appears"><img src="posters/match.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
-  <article class="tile tone-1" data-fields="SQL|Finance and banking">
+  <article class="tile tone-2" data-fields="SQL|Finance and banking">
     <div class="tile__in">
       <div class="band__text">
         <h3>Bank reconciliation without guessing</h3>
@@ -337,19 +405,6 @@ a { color: inherit; }
         <a class="btn btn--primary" href="https://github.com/kate-solo/Bank-Reconciliation-SQL">See the code<span class="sr">: Bank reconciliation without guessing</span></a>
       </div>
       <div class="scene" data-scene="recon" role="img" aria-label="Blocks fly out of a bank and a ledger and lock into nine pairs; the tenth pair does not fit and gets a question mark"><img src="posters/recon.webp" alt="" width="1200" height="800" loading="lazy"></div>
-    </div>
-  </article>
-  <article class="tile tone-2" data-fields="SQL|Finance and banking">
-    <div class="tile__in">
-      <div class="band__text">
-        <h3>When big customers pay late</h3>
-        <p class="lead">Looks for the sign that a large UK company will soon pay its suppliers later.</p>
-        <p class="result"><strong>22%</strong> of companies that suddenly pay 10 or more days faster slow down again in their next report. The average risk is 5.3%.</p>
-        <p class="note">117,456 reports from 10,351 companies. My yearly medians equal the official ones in 7 of 8 years.</p>
-        <p class="note">Made with SQL, DuckDB, dbt.</p>
-        <a class="btn btn--primary" href="https://github.com/kate-solo/Supplier-Payment-Risk-SQL">See the code<span class="sr">: When big customers pay late</span></a>
-      </div>
-      <div class="scene" data-scene="payer" role="img" aria-label="Three stacks of days for one payer: 49 days before, suddenly 29, then 50 again"><img src="posters/payer.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
   <article class="tile tone-3" data-fields="SQL">
@@ -493,7 +548,7 @@ a { color: inherit; }
   </div>
 </footer>
 <script type="module">
-const chips = [...document.querySelectorAll('.chip')], cards = [...document.querySelectorAll('[data-fields]')], earlier = document.querySelector('#earlier');
+const chips = [...document.querySelectorAll('.chip[data-show]')], cards = [...document.querySelectorAll('[data-fields]')], earlier = document.querySelector('#earlier');
 const show = (field) => {
   chips.forEach((c) => c.setAttribute('aria-pressed', c.dataset.show === field));
   cards.forEach((c) => { c.hidden = field !== 'All' && !c.dataset.fields.split('|').includes(field); });
@@ -501,6 +556,17 @@ const show = (field) => {
 };
 chips[0].parentElement.hidden = false;
 document.querySelectorAll('[data-show]').forEach((el) => el.addEventListener('click', () => show(el.dataset.show)));
+// the pages of a Power BI report: a name or a page that peeks in jumps to it, a swipe moves the mark
+document.querySelectorAll('.report').forEach((box) => {
+  const track = box.querySelector('.report__track'), pages = [...track.children], tabs = [...box.querySelectorAll('.chip')];
+  const at = (i) => Math.min(pages[i].offsetLeft - pages[0].offsetLeft, track.scrollWidth - track.clientWidth);
+  const now = () => pages.reduce((best, _, i) => Math.abs(at(i) - track.scrollLeft) < Math.abs(at(best) - track.scrollLeft) ? i : best, 0);
+  const go = (i) => track.scrollTo({ left: at(i) });
+  tabs[0].parentElement.hidden = false;
+  tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+  pages.forEach((p, i) => p.addEventListener('click', (e) => { if (now() !== i) { e.preventDefault(); go(i); } }));
+  track.addEventListener('scroll', () => { const n = now(); tabs.forEach((t, i) => t.setAttribute('aria-pressed', i === n)); }, { passive: true });
+});
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   import('./js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
 }

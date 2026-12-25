@@ -21,8 +21,23 @@
         "Power BI",
         "Finance and banking"
       ],
-      "report": "budget",
-      "report_text": "Budget report, page “Repeat misses”: 40% of the spending budget missed the same way three years in a row, with bars per policy area"
+      "report": {
+        "picture": "budget",
+        "pages": [
+          {
+            "name": "Year end",
+            "says": "Costs ended 6.6% over budget; extra income more than covered it"
+          },
+          {
+            "name": "Cost types",
+            "says": "Hired staff leads: actual is about three times the budget every year"
+          },
+          {
+            "name": "Repeat misses",
+            "says": "40% of the spending budget missed the same way three years in a row"
+          }
+        ]
+      }
     },
     {
       "name": "Which loan years went bad",
@@ -44,8 +59,63 @@
         "Power BI",
         "Finance and banking"
       ],
-      "report": "loans",
-      "report_text": "Loan report, page “Vintages”: loss lines per lending year at the same loan age, with 2023 on top at 36 months"
+      "report": {
+        "picture": "loans",
+        "pages": [
+          {
+            "name": "Vintages",
+            "says": "Measured at the same age, 2023 is the worst year, not one of the best"
+          },
+          {
+            "name": "Segments",
+            "says": "2023 is about twice as bad in every loan size, so the mix does not explain it"
+          },
+          {
+            "name": "Early signs",
+            "says": "Early losses are a poor alarm for a whole year, but point well to risky segments"
+          }
+        ]
+      },
+      "wide": true
+    },
+    {
+      "name": "When big customers pay late",
+      "url": "https://github.com/kate-solo/Supplier-Payment-Risk-SQL",
+      "scene": "payer",
+      "scene_text": "Three stacks of days for one payer: 49 days before, suddenly 29, then 50 again",
+      "problem": "Looks for the sign that a large UK company will soon pay its suppliers later.",
+      "result": "22%",
+      "means": "of companies that suddenly pay 10 or more days faster slow down again in their next report. The average risk is 5.3%.",
+      "note": "Counted on the reports since 2022; over all years it is 21.4%. 117,456 reports from 10,351 companies, and my yearly medians equal the official ones in 7 of 8 years.",
+      "tools": [
+        "SQL",
+        "DuckDB",
+        "dbt",
+        "Power BI"
+      ],
+      "fields": [
+        "SQL",
+        "Power BI",
+        "Finance and banking"
+      ],
+      "wide": true,
+      "report": {
+        "picture": "suppliers",
+        "pages": [
+          {
+            "name": "Speed",
+            "says": "The typical payment time fell from 35 days in 2018 to 32 in 2025, but the slowest tenth still needs 57"
+          },
+          {
+            "name": "Sectors",
+            "says": "Manufacturing still takes 45 days, exactly as in 2018; construction went from 40 to 33"
+          },
+          {
+            "name": "Warning signs",
+            "says": "About one in five companies that suddenly pay 10 or more days faster slow down again in the next report"
+          }
+        ]
+      }
     },
     {
       "name": "Which customers to keep",
@@ -67,8 +137,24 @@
         "Power BI",
         "Customers"
       ],
-      "report": "insurance",
-      "report_text": "Insurance report, page “Overview”: about one leaver in four had cost more than they paid, for agents and brokers alike"
+      "report": {
+        "picture": "insurance",
+        "pages": [
+          {
+            "name": "Overview",
+            "says": "About one leaver in four had cost more than they paid"
+          },
+          {
+            "name": "Who leaves",
+            "says": "Broker customers leave more often and bring less"
+          },
+          {
+            "name": "Decision",
+            "says": "Start with long-standing broker customers"
+          }
+        ]
+      },
+      "wide": true
     },
     {
       "name": "Where bank loans get worse",
@@ -90,8 +176,24 @@
         "Power BI",
         "Finance and banking"
       ],
-      "report": "banks",
-      "report_text": "Bank report, page “Getting worse”: change per country and loan type, with small company loans in France, Germany and Austria marked"
+      "report": {
+        "picture": "banks",
+        "pages": [
+          {
+            "name": "Europe",
+            "says": "On average the banks look healthy and stable"
+          },
+          {
+            "name": "Getting worse",
+            "says": "Behind the average, small company loans in France got worse every quarter"
+          },
+          {
+            "name": "Drill down",
+            "says": "Is it a trend across banks, or one bank? French small company loans, bank by bank"
+          }
+        ]
+      },
+      "wide": true
     },
     {
       "name": "What a wrong forecast is worth",
@@ -112,8 +214,24 @@
         "SQL",
         "Power BI"
       ],
-      "report": "power",
-      "report_text": "Power report, page “Overview”: the forecast is off by about 7%, with its value per year and per month"
+      "report": {
+        "picture": "power",
+        "pages": [
+          {
+            "name": "Overview",
+            "says": "The forecast is off by about 7%, worth over a billion euros a year"
+          },
+          {
+            "name": "Time of day",
+            "says": "The miss is largest at midday, but worth most in the evening"
+          },
+          {
+            "name": "Below zero",
+            "says": "Offshore wind is hardest to forecast, and negative prices are a separate story"
+          }
+        ]
+      },
+      "wide": true
     },
     {
       "name": "Payments that skip controls",
@@ -143,25 +261,6 @@
       "result": "90%",
       "means": "of 16,492 bank lines matched automatically, with 0 wrong matches. The usual shortcut gets 12% of its matches wrong.",
       "note": "Synthetic data, so every match could be checked. On 20 further data sets about one match in 5,516 was wrong.",
-      "tools": [
-        "SQL",
-        "DuckDB",
-        "dbt"
-      ],
-      "fields": [
-        "SQL",
-        "Finance and banking"
-      ]
-    },
-    {
-      "name": "When big customers pay late",
-      "url": "https://github.com/kate-solo/Supplier-Payment-Risk-SQL",
-      "scene": "payer",
-      "scene_text": "Three stacks of days for one payer: 49 days before, suddenly 29, then 50 again",
-      "problem": "Looks for the sign that a large UK company will soon pay its suppliers later.",
-      "result": "22%",
-      "means": "of companies that suddenly pay 10 or more days faster slow down again in their next report. The average risk is 5.3%.",
-      "note": "117,456 reports from 10,351 companies. My yearly medians equal the official ones in 7 of 8 years.",
       "tools": [
         "SQL",
         "DuckDB",
