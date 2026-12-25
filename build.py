@@ -13,6 +13,16 @@ TOOLS = ["SQL", "Power BI", "Python", "Tableau"]
 SUBJECTS = ["Finance and banking", "Customers"]
 
 
+def report(p):
+    """The real Power BI page, for the projects that have one."""
+    if "report" not in p:
+        return ""
+    picture = f"reports/{p['report']}"
+    sizes = "(max-width: 64rem) 94vw, 1328px" if p.get("wide") else "(max-width: 48rem) 92vw, (max-width: 90rem) 44vw, 608px"
+    return f"""
+      <a class="report" href="{escape(p["url"])}#power-bi-report"><img src="{picture}-1000.webp" srcset="{picture}-1000.webp 1000w, {picture}-2000.webp 2000w" sizes="{sizes}" alt="{escape(p["report_text"])}" width="2000" height="1122" loading="lazy"><span>See the Power BI report</span></a>"""
+
+
 def project(p, colour):
     kind = "band" if p.get("wide") else "tile"
     return f"""  <article class="{kind} tone-{colour}" data-fields="{escape("|".join(p["fields"]))}">
@@ -25,7 +35,7 @@ def project(p, colour):
         <p class="note">Made with {escape(", ".join(p["tools"]))}.</p>
         <a class="btn btn--primary" href="{escape(p["url"])}">{escape(p.get("link", "See the code"))}<span class="sr">: {escape(p["name"])}</span></a>
       </div>
-      <div class="scene" data-scene="{p["scene"]}" role="img" aria-label="{escape(p["scene_text"])}"><img src="posters/{p["scene"]}.webp" alt="" width="1200" height="800" loading="lazy"></div>
+      <div class="scene" data-scene="{p["scene"]}" role="img" aria-label="{escape(p["scene_text"])}"><img src="posters/{p["scene"]}.webp" alt="" width="1200" height="800" loading="lazy"></div>{report(p)}
     </div>
   </article>"""
 

@@ -15,7 +15,7 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-short: 240ms;
   --container: 1440px; --gutter: 56px; --nav: 60px;
   --font-display: "Fraunces", Georgia, serif; --font-body: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --radius-pill: 999px;
+  --radius-pill: 999px; --radius-card: 12px;
   --color-paper: #fbfaff; --color-ink: #211f3d; --color-on-ink: #fbfaff; --color-focus: #1f2fc4; --color-ring: #fbfaff;
   --color-hero: #35d4a0; --color-toy: #ffd75e; --color-night: #2a2173; --color-on-night: #fbfaff; --color-shade: rgb(33 31 61 / 0.45);
   --band-1: #9fd4ff; --band-2: #cdbcff; --band-3: #ffbfd6; --band-4: #cdee8b; --band-5: #ffbd9b; --band-6: #ffe08a;
@@ -111,6 +111,13 @@ a { color: inherit; }
 .tile__in { display: grid; align-content: start; gap: var(--space-lg); width: 100%; max-width: calc(var(--container) / 2); height: 100%; padding: var(--space-lg) var(--gutter) var(--space-2xl); }
 .tile .scene { order: -1; }
 .tile .result strong { font-size: var(--text-result-tile); }
+/* the real Power BI page under its toy; in a tile it sits at the bottom, so two neighbours line up */
+.report { display: grid; gap: var(--space-sm); min-width: 0; font-weight: 700; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
+.report img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); box-shadow: 0 24px 40px -24px var(--color-shade); }
+.report:hover { text-decoration-thickness: 4px; }
+.band .report { grid-column: 1 / -1; }
+.tile__in:has(.report) { grid-template-rows: auto 1fr auto; }
+.tile .band__text { align-content: start; }
 /* counted among the visible ones only, so a filtered page keeps its edges; a last one alone takes the whole row */
 .tile:nth-child(odd of :not([hidden])) .tile__in { margin-left: auto; }
 .tile:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) { grid-column: 1 / -1; }

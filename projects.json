@@ -12,13 +12,17 @@
       "tools": [
         "SQL",
         "DuckDB",
-        "dbt"
+        "dbt",
+        "Power BI"
       ],
       "wide": true,
       "fields": [
         "SQL",
+        "Power BI",
         "Finance and banking"
-      ]
+      ],
+      "report": "budget",
+      "report_text": "Budget report, page “Repeat misses”: 40% of the spending budget missed the same way three years in a row, with bars per policy area"
     },
     {
       "name": "Which loan years went bad",
@@ -32,12 +36,84 @@
       "tools": [
         "SQL",
         "DuckDB",
-        "dbt"
+        "dbt",
+        "Power BI"
       ],
       "fields": [
         "SQL",
+        "Power BI",
         "Finance and banking"
-      ]
+      ],
+      "report": "loans",
+      "report_text": "Loan report, page “Vintages”: loss lines per lending year at the same loan age, with 2023 on top at 36 months"
+    },
+    {
+      "name": "Which customers to keep",
+      "url": "https://github.com/kate-solo/Insurance-Churn-Value-SQL",
+      "scene": "leavers",
+      "scene_text": "People walk out through a door; most carry a plus coin, about one in four a minus",
+      "problem": "Checks whether the car insurance customers who left had brought in money.",
+      "result": "23%",
+      "means": "of the policies that ended had cost the insurer more than was paid for them.",
+      "note": "14,968 ended policies. A quick look at the file gives 5%, because most of those years never started.",
+      "tools": [
+        "SQL",
+        "DuckDB",
+        "dbt",
+        "Power BI"
+      ],
+      "fields": [
+        "SQL",
+        "Power BI",
+        "Customers"
+      ],
+      "report": "insurance",
+      "report_text": "Insurance report, page “Overview”: about one leaver in four had cost more than they paid, for agents and brokers alike"
+    },
+    {
+      "name": "Where bank loans get worse",
+      "url": "https://github.com/kate-solo/EU-Bank-Health-SQL",
+      "scene": "banks",
+      "scene_text": "A lens moves over a board of 49 columns and three of them rise",
+      "problem": "Looks behind the healthy European average for the loans that are getting worse.",
+      "result": "3 of 49",
+      "means": "combinations of country and loan type got worse on both warning signs, whichever single bank is left out.",
+      "note": "The clearest is small company loans in France: up in every quarter from September 2024 to June 2025.",
+      "tools": [
+        "SQL",
+        "DuckDB",
+        "dbt",
+        "Power BI"
+      ],
+      "fields": [
+        "SQL",
+        "Power BI",
+        "Finance and banking"
+      ],
+      "report": "banks",
+      "report_text": "Bank report, page “Getting worse”: change per country and loan type, with small company loans in France, Germany and Austria marked"
+    },
+    {
+      "name": "What a wrong forecast is worth",
+      "url": "https://github.com/kate-solo/Power-Price-Forecast-SQL",
+      "scene": "wind",
+      "scene_text": "Wind turbines turn; glass forecast bars stand over shorter real ones; the gap is larger at noon, but more coins pile up in the evening",
+      "problem": "Prices the errors in Germany’s wind and solar forecasts, hour by hour.",
+      "result": "7.1%",
+      "means": "is the average miss, and it is worth most between 18:00 and 22:00, not at midday when it is largest.",
+      "note": "2023 to 2025. About €1.2 billion a year at day-ahead prices: a size estimate, not the real bill.",
+      "tools": [
+        "SQL",
+        "DuckDB",
+        "dbt",
+        "Power BI"
+      ],
+      "fields": [
+        "SQL",
+        "Power BI"
+      ],
+      "report": "power",
+      "report_text": "Power report, page “Overview”: the forecast is off by about 7%, with its value per year and per month"
     },
     {
       "name": "Payments that skip controls",
@@ -115,25 +191,6 @@
       ]
     },
     {
-      "name": "Which customers to keep",
-      "url": "https://github.com/kate-solo/Insurance-Churn-Value-SQL",
-      "scene": "leavers",
-      "scene_text": "People walk out through a door; most carry a plus coin, about one in four a minus",
-      "problem": "Checks whether the car insurance customers who left had brought in money.",
-      "result": "23%",
-      "means": "of the policies that ended had cost the insurer more than was paid for them.",
-      "note": "14,968 ended policies. A quick look at the file gives 5%, because most of those years never started.",
-      "tools": [
-        "SQL",
-        "DuckDB",
-        "dbt"
-      ],
-      "fields": [
-        "SQL",
-        "Customers"
-      ]
-    },
-    {
       "name": "Can this test be trusted?",
       "url": "https://github.com/kate-solo/AB-Test-Audit-SQL",
       "scene": "split",
@@ -188,43 +245,6 @@
       "fields": [
         "SQL",
         "Finance and banking"
-      ]
-    },
-    {
-      "name": "Where bank loans get worse",
-      "url": "https://github.com/kate-solo/EU-Bank-Health-SQL",
-      "scene": "banks",
-      "scene_text": "A lens moves over a board of 49 columns and three of them rise",
-      "problem": "Looks behind the healthy European average for the loans that are getting worse.",
-      "result": "3 of 49",
-      "means": "combinations of country and loan type got worse on both warning signs, whichever single bank is left out.",
-      "note": "The clearest is small company loans in France: up in every quarter from September 2024 to June 2025.",
-      "tools": [
-        "SQL",
-        "DuckDB",
-        "dbt"
-      ],
-      "fields": [
-        "SQL",
-        "Finance and banking"
-      ]
-    },
-    {
-      "name": "What a wrong forecast is worth",
-      "url": "https://github.com/kate-solo/Power-Price-Forecast-SQL",
-      "scene": "wind",
-      "scene_text": "Wind turbines turn; glass forecast bars stand over shorter real ones; the gap is larger at noon, but more coins pile up in the evening",
-      "problem": "Prices the errors in Germany’s wind and solar forecasts, hour by hour.",
-      "result": "7.1%",
-      "means": "is the average miss, and it is worth most between 18:00 and 22:00, not at midday when it is largest.",
-      "note": "2023 to 2025. About €1.2 billion a year at day-ahead prices: a size estimate, not the real bill.",
-      "tools": [
-        "SQL",
-        "DuckDB",
-        "dbt"
-      ],
-      "fields": [
-        "SQL"
       ]
     }
   ],

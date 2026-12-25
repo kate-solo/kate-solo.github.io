@@ -10,6 +10,7 @@ python3 build.py --check  # fails if index.html is out of date
 ```
 
 `fields` decides the counts at the top and the filter; "Power BI" appears by itself with the first project that has it.
+`report` names the picture of the real Power BI page in `reports/`, copied from the `docs/` folder of that project.
 
 Every number is copied from the repository its card links to. The text around the projects is in `src/template.html`,
 the design in `src/style.css`, the 3D toys in `js/scenes.js`. After changing a toy, `node tools/posters.mjs` redraws

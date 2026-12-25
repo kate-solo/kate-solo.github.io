@@ -36,7 +36,7 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-short: 240ms;
   --container: 1440px; --gutter: 56px; --nav: 60px;
   --font-display: "Fraunces", Georgia, serif; --font-body: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --radius-pill: 999px;
+  --radius-pill: 999px; --radius-card: 12px;
   --color-paper: #fbfaff; --color-ink: #211f3d; --color-on-ink: #fbfaff; --color-focus: #1f2fc4; --color-ring: #fbfaff;
   --color-hero: #35d4a0; --color-toy: #ffd75e; --color-night: #2a2173; --color-on-night: #fbfaff; --color-shade: rgb(33 31 61 / 0.45);
   --band-1: #9fd4ff; --band-2: #cdbcff; --band-3: #ffbfd6; --band-4: #cdee8b; --band-5: #ffbd9b; --band-6: #ffe08a;
@@ -132,6 +132,13 @@ a { color: inherit; }
 .tile__in { display: grid; align-content: start; gap: var(--space-lg); width: 100%; max-width: calc(var(--container) / 2); height: 100%; padding: var(--space-lg) var(--gutter) var(--space-2xl); }
 .tile .scene { order: -1; }
 .tile .result strong { font-size: var(--text-result-tile); }
+/* the real Power BI page under its toy; in a tile it sits at the bottom, so two neighbours line up */
+.report { display: grid; gap: var(--space-sm); min-width: 0; font-weight: 700; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
+.report img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); box-shadow: 0 24px 40px -24px var(--color-shade); }
+.report:hover { text-decoration-thickness: 4px; }
+.band .report { grid-column: 1 / -1; }
+.tile__in:has(.report) { grid-template-rows: auto 1fr auto; }
+.tile .band__text { align-content: start; }
 /* counted among the visible ones only, so a filtered page keeps its edges; a last one alone takes the whole row */
 .tile:nth-child(odd of :not([hidden])) .tile__in { margin-left: auto; }
 .tile:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) { grid-column: 1 / -1; }
@@ -200,6 +207,7 @@ a { color: inherit; }
       </div>
       <ul class="tally" aria-label="Projects by tool">
         <li><a href="#projects" data-show="SQL"><strong>12</strong> SQL</a></li>
+        <li><a href="#projects" data-show="Power BI"><strong>5</strong> Power BI</a></li>
         <li><a href="#projects" data-show="Python"><strong>4</strong> Python</a></li>
         <li><a href="#projects" data-show="Tableau"><strong>1</strong> Tableau</a></li>
       </ul>
@@ -227,40 +235,85 @@ a { color: inherit; }
     <div class="chips" role="group" aria-label="Show projects" hidden>
       <button class="chip" type="button" data-show="All" aria-pressed="true">All <span>17</span></button>
       <button class="chip" type="button" data-show="SQL" aria-pressed="false">SQL <span>12</span></button>
+      <button class="chip" type="button" data-show="Power BI" aria-pressed="false">Power BI <span>5</span></button>
       <button class="chip" type="button" data-show="Python" aria-pressed="false">Python <span>4</span></button>
       <button class="chip" type="button" data-show="Tableau" aria-pressed="false">Tableau <span>1</span></button>
       <button class="chip" type="button" data-show="Finance and banking" aria-pressed="false">Finance and banking <span>9</span></button>
       <button class="chip" type="button" data-show="Customers" aria-pressed="false">Customers <span>2</span></button>
     </div>
   </div>
-  <article class="band tone-1" data-fields="SQL|Finance and banking">
+  <article class="band tone-1" data-fields="SQL|Power BI|Finance and banking">
     <div class="band__in">
       <div class="band__text">
         <h3>Budgets that miss every year</h3>
         <p class="lead">Finds which budget lines of Dutch municipalities miss their plan again and again.</p>
         <p class="result"><strong>40%</strong> of the 2023 to 2025 spending budget sat on lines that missed by 5% or more in the same direction three years in a row.</p>
         <p class="note">Almost all of that is overspending. If one year said nothing about the next, about 23% would miss like this.</p>
-        <p class="note">Made with SQL, DuckDB, dbt.</p>
+        <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
         <a class="btn btn--primary" href="https://github.com/kate-solo/Budget-vs-Actual-SQL">See the code<span class="sr">: Budgets that miss every year</span></a>
       </div>
       <div class="scene" data-scene="darts" role="img" aria-label="Three darts marked 2023, 2024 and 2025 all land on the same side of the bullseye"><img src="posters/darts.webp" alt="" width="1200" height="800" loading="lazy"></div>
+      <a class="report" href="https://github.com/kate-solo/Budget-vs-Actual-SQL#power-bi-report"><img src="reports/budget-1000.webp" srcset="reports/budget-1000.webp 1000w, reports/budget-2000.webp 2000w" sizes="(max-width: 64rem) 94vw, 1328px" alt="Budget report, page “Repeat misses”: 40% of the spending budget missed the same way three years in a row, with bars per policy area" width="2000" height="1122" loading="lazy"><span>See the Power BI report</span></a>
     </div>
   </article>
 <div class="tiles">
-  <article class="tile tone-2" data-fields="SQL|Finance and banking">
+  <article class="tile tone-2" data-fields="SQL|Power BI|Finance and banking">
     <div class="tile__in">
       <div class="band__text">
         <h3>Which loan years went bad</h3>
         <p class="lead">Compares lending years at the same loan age, because young loans always look safe.</p>
         <p class="result"><strong>0.68%</strong> of the money lent in 2023 was written off after 36 months, against 0.13% for 2020.</p>
         <p class="note">808,187 US small business loans. 2020 had government help; without 2020 and 2021 the best year is 2011, at 0.27%.</p>
-        <p class="note">Made with SQL, DuckDB, dbt.</p>
+        <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
         <a class="btn btn--primary" href="https://github.com/kate-solo/Loan-Vintage-Risk-SQL">See the code<span class="sr">: Which loan years went bad</span></a>
       </div>
       <div class="scene" data-scene="vintage" role="img" aria-label="Three stacks of written-off coins for 2011, 2020 and 2023 grow while a board counts to 36 months; 2023 ends highest"><img src="posters/vintage.webp" alt="" width="1200" height="800" loading="lazy"></div>
+      <a class="report" href="https://github.com/kate-solo/Loan-Vintage-Risk-SQL#power-bi-report"><img src="reports/loans-1000.webp" srcset="reports/loans-1000.webp 1000w, reports/loans-2000.webp 2000w" sizes="(max-width: 48rem) 92vw, (max-width: 90rem) 44vw, 608px" alt="Loan report, page “Vintages”: loss lines per lending year at the same loan age, with 2023 on top at 36 months" width="2000" height="1122" loading="lazy"><span>See the Power BI report</span></a>
     </div>
   </article>
-  <article class="tile tone-3" data-fields="SQL|Finance and banking">
+  <article class="tile tone-3" data-fields="SQL|Power BI|Customers">
+    <div class="tile__in">
+      <div class="band__text">
+        <h3>Which customers to keep</h3>
+        <p class="lead">Checks whether the car insurance customers who left had brought in money.</p>
+        <p class="result"><strong>23%</strong> of the policies that ended had cost the insurer more than was paid for them.</p>
+        <p class="note">14,968 ended policies. A quick look at the file gives 5%, because most of those years never started.</p>
+        <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/Insurance-Churn-Value-SQL">See the code<span class="sr">: Which customers to keep</span></a>
+      </div>
+      <div class="scene" data-scene="leavers" role="img" aria-label="People walk out through a door; most carry a plus coin, about one in four a minus"><img src="posters/leavers.webp" alt="" width="1200" height="800" loading="lazy"></div>
+      <a class="report" href="https://github.com/kate-solo/Insurance-Churn-Value-SQL#power-bi-report"><img src="reports/insurance-1000.webp" srcset="reports/insurance-1000.webp 1000w, reports/insurance-2000.webp 2000w" sizes="(max-width: 48rem) 92vw, (max-width: 90rem) 44vw, 608px" alt="Insurance report, page “Overview”: about one leaver in four had cost more than they paid, for agents and brokers alike" width="2000" height="1122" loading="lazy"><span>See the Power BI report</span></a>
+    </div>
+  </article>
+  <article class="tile tone-4" data-fields="SQL|Power BI|Finance and banking">
+    <div class="tile__in">
+      <div class="band__text">
+        <h3>Where bank loans get worse</h3>
+        <p class="lead">Looks behind the healthy European average for the loans that are getting worse.</p>
+        <p class="result"><strong>3 of 49</strong> combinations of country and loan type got worse on both warning signs, whichever single bank is left out.</p>
+        <p class="note">The clearest is small company loans in France: up in every quarter from September 2024 to June 2025.</p>
+        <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/EU-Bank-Health-SQL">See the code<span class="sr">: Where bank loans get worse</span></a>
+      </div>
+      <div class="scene" data-scene="banks" role="img" aria-label="A lens moves over a board of 49 columns and three of them rise"><img src="posters/banks.webp" alt="" width="1200" height="800" loading="lazy"></div>
+      <a class="report" href="https://github.com/kate-solo/EU-Bank-Health-SQL#power-bi-report"><img src="reports/banks-1000.webp" srcset="reports/banks-1000.webp 1000w, reports/banks-2000.webp 2000w" sizes="(max-width: 48rem) 92vw, (max-width: 90rem) 44vw, 608px" alt="Bank report, page “Getting worse”: change per country and loan type, with small company loans in France, Germany and Austria marked" width="2000" height="1122" loading="lazy"><span>See the Power BI report</span></a>
+    </div>
+  </article>
+  <article class="tile tone-5" data-fields="SQL|Power BI">
+    <div class="tile__in">
+      <div class="band__text">
+        <h3>What a wrong forecast is worth</h3>
+        <p class="lead">Prices the errors in Germany’s wind and solar forecasts, hour by hour.</p>
+        <p class="result"><strong>7.1%</strong> is the average miss, and it is worth most between 18:00 and 22:00, not at midday when it is largest.</p>
+        <p class="note">2023 to 2025. About €1.2 billion a year at day-ahead prices: a size estimate, not the real bill.</p>
+        <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/Power-Price-Forecast-SQL">See the code<span class="sr">: What a wrong forecast is worth</span></a>
+      </div>
+      <div class="scene" data-scene="wind" role="img" aria-label="Wind turbines turn; glass forecast bars stand over shorter real ones; the gap is larger at noon, but more coins pile up in the evening"><img src="posters/wind.webp" alt="" width="1200" height="800" loading="lazy"></div>
+      <a class="report" href="https://github.com/kate-solo/Power-Price-Forecast-SQL#power-bi-report"><img src="reports/power-1000.webp" srcset="reports/power-1000.webp 1000w, reports/power-2000.webp 2000w" sizes="(max-width: 48rem) 92vw, (max-width: 90rem) 44vw, 608px" alt="Power report, page “Overview”: the forecast is off by about 7%, with its value per year and per month" width="2000" height="1122" loading="lazy"><span>See the Power BI report</span></a>
+    </div>
+  </article>
+  <article class="tile tone-6" data-fields="SQL|Finance and banking">
     <div class="tile__in">
       <div class="band__text">
         <h3>Payments that skip controls</h3>
@@ -273,7 +326,7 @@ a { color: inherit; }
       <div class="scene" data-scene="match" role="img" aria-label="Blocks marked Order, Goods and Invoice click together under a tick; once the goods are missing and a cross appears"><img src="posters/match.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
-  <article class="tile tone-4" data-fields="SQL|Finance and banking">
+  <article class="tile tone-1" data-fields="SQL|Finance and banking">
     <div class="tile__in">
       <div class="band__text">
         <h3>Bank reconciliation without guessing</h3>
@@ -286,7 +339,7 @@ a { color: inherit; }
       <div class="scene" data-scene="recon" role="img" aria-label="Blocks fly out of a bank and a ledger and lock into nine pairs; the tenth pair does not fit and gets a question mark"><img src="posters/recon.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
-  <article class="tile tone-5" data-fields="SQL|Finance and banking">
+  <article class="tile tone-2" data-fields="SQL|Finance and banking">
     <div class="tile__in">
       <div class="band__text">
         <h3>When big customers pay late</h3>
@@ -299,7 +352,7 @@ a { color: inherit; }
       <div class="scene" data-scene="payer" role="img" aria-label="Three stacks of days for one payer: 49 days before, suddenly 29, then 50 again"><img src="posters/payer.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
-  <article class="tile tone-6" data-fields="SQL">
+  <article class="tile tone-3" data-fields="SQL">
     <div class="tile__in">
       <div class="band__text">
         <h3>The gas tenders nobody enters</h3>
@@ -312,20 +365,7 @@ a { color: inherit; }
       <div class="scene" data-scene="bidders" role="img" aria-label="Three suppliers step up and bid for electricity; the three places in front of the gas flame stay empty"><img src="posters/bidders.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
-  <article class="tile tone-1" data-fields="SQL|Customers">
-    <div class="tile__in">
-      <div class="band__text">
-        <h3>Which customers to keep</h3>
-        <p class="lead">Checks whether the car insurance customers who left had brought in money.</p>
-        <p class="result"><strong>23%</strong> of the policies that ended had cost the insurer more than was paid for them.</p>
-        <p class="note">14,968 ended policies. A quick look at the file gives 5%, because most of those years never started.</p>
-        <p class="note">Made with SQL, DuckDB, dbt.</p>
-        <a class="btn btn--primary" href="https://github.com/kate-solo/Insurance-Churn-Value-SQL">See the code<span class="sr">: Which customers to keep</span></a>
-      </div>
-      <div class="scene" data-scene="leavers" role="img" aria-label="People walk out through a door; most carry a plus coin, about one in four a minus"><img src="posters/leavers.webp" alt="" width="1200" height="800" loading="lazy"></div>
-    </div>
-  </article>
-  <article class="tile tone-2" data-fields="SQL|Customers">
+  <article class="tile tone-4" data-fields="SQL|Customers">
     <div class="tile__in">
       <div class="band__text">
         <h3>Can this test be trusted?</h3>
@@ -338,7 +378,7 @@ a { color: inherit; }
       <div class="scene" data-scene="split" role="img" aria-label="A fork deals balls into tubes A and B; A gets seven, B only four, and a cross appears"><img src="posters/split.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
-  <article class="tile tone-3" data-fields="SQL|Finance and banking">
+  <article class="tile tone-5" data-fields="SQL|Finance and banking">
     <div class="tile__in">
       <div class="band__text">
         <h3>Fewer false alarms</h3>
@@ -351,7 +391,7 @@ a { color: inherit; }
       <div class="scene" data-scene="alerts" role="img" aria-label="Ten alerts hang on a wall; a dial turns, six drop off, and the red one stays"><img src="posters/alerts.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
-  <article class="tile tone-4" data-fields="SQL|Finance and banking">
+  <article class="tile tone-6" data-fields="SQL|Finance and banking">
     <div class="tile__in">
       <div class="band__text">
         <h3>Where loan applications wait</h3>
@@ -362,32 +402,6 @@ a { color: inherit; }
         <a class="btn btn--primary" href="https://github.com/kate-solo/Loan-Process-Mining-SQL">See the code<span class="sr">: Where loan applications wait</span></a>
       </div>
       <div class="scene" data-scene="waiting" role="img" aria-label="A folder waits on a belt while a big clock spins; the stamp takes only a moment"><img src="posters/waiting.webp" alt="" width="1200" height="800" loading="lazy"></div>
-    </div>
-  </article>
-  <article class="tile tone-5" data-fields="SQL|Finance and banking">
-    <div class="tile__in">
-      <div class="band__text">
-        <h3>Where bank loans get worse</h3>
-        <p class="lead">Looks behind the healthy European average for the loans that are getting worse.</p>
-        <p class="result"><strong>3 of 49</strong> combinations of country and loan type got worse on both warning signs, whichever single bank is left out.</p>
-        <p class="note">The clearest is small company loans in France: up in every quarter from September 2024 to June 2025.</p>
-        <p class="note">Made with SQL, DuckDB, dbt.</p>
-        <a class="btn btn--primary" href="https://github.com/kate-solo/EU-Bank-Health-SQL">See the code<span class="sr">: Where bank loans get worse</span></a>
-      </div>
-      <div class="scene" data-scene="banks" role="img" aria-label="A lens moves over a board of 49 columns and three of them rise"><img src="posters/banks.webp" alt="" width="1200" height="800" loading="lazy"></div>
-    </div>
-  </article>
-  <article class="tile tone-6" data-fields="SQL">
-    <div class="tile__in">
-      <div class="band__text">
-        <h3>What a wrong forecast is worth</h3>
-        <p class="lead">Prices the errors in Germany’s wind and solar forecasts, hour by hour.</p>
-        <p class="result"><strong>7.1%</strong> is the average miss, and it is worth most between 18:00 and 22:00, not at midday when it is largest.</p>
-        <p class="note">2023 to 2025. About €1.2 billion a year at day-ahead prices: a size estimate, not the real bill.</p>
-        <p class="note">Made with SQL, DuckDB, dbt.</p>
-        <a class="btn btn--primary" href="https://github.com/kate-solo/Power-Price-Forecast-SQL">See the code<span class="sr">: What a wrong forecast is worth</span></a>
-      </div>
-      <div class="scene" data-scene="wind" role="img" aria-label="Wind turbines turn; glass forecast bars stand over shorter real ones; the gap is larger at noon, but more coins pile up in the evening"><img src="posters/wind.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
 </div>
