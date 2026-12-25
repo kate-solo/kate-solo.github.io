@@ -23,7 +23,7 @@ def project(p, colour):
         <p class="result"><strong>{escape(p["result"])}</strong> {escape(p["means"])}</p>
         <p class="note">{escape(p["note"])}</p>
         <p class="note">Made with {escape(", ".join(p["tools"]))}.</p>
-        <a class="btn btn--primary" href="{escape(p["url"])}">See the code<span class="sr">: {escape(p["name"])}</span></a>
+        <a class="btn btn--primary" href="{escape(p["url"])}">{escape(p.get("link", "See the code"))}<span class="sr">: {escape(p["name"])}</span></a>
       </div>
       <div class="scene" data-scene="{p["scene"]}" role="img" aria-label="{escape(p["scene_text"])}"><img src="posters/{p["scene"]}.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>

@@ -198,6 +198,7 @@
     {
       "name": "Why people quit",
       "url": "https://github.com/kate-solo/bootcamp_data_analytics_portfolio/tree/main/project_4_tableau_ibm_hr_employee_attrition",
+      "link": "See the dashboard files",
       "scene": "attrition",
       "scene_text": "Two teams of nine: two people walk out of the unhappy one, one walks out of the happy one",
       "problem": "Shows an HR team, in a Tableau dashboard, who leaves and what those people have in common.",
