@@ -1,57 +1,273 @@
-[
-  {
-    "name": "Card fraud",
-    "url": "https://github.com/kate-solo/credit-card-fraud-detection",
-    "scene": "fraud",
-    "scene_text": "Bank cards ride a belt through a scanner; one turns red and is dropped into a tray",
-    "problem": "Spots fraud in card payments, where only 492 of 284,807 are fraudulent.",
-    "result": "0.806",
-    "means": "of its alerts are real fraud, up from 0.525. The model stayed the same; only the threshold moved.",
-    "note": "It still finds 0.847 of the fraud, against 0.867 before. Tested on 56,962 payments; the threshold was chosen on that same test set.",
-    "tools": ["Python", "scikit-learn", "XGBoost", "Keras", "SMOTE"]
-  },
-  {
-    "name": "Why people quit",
-    "url": "https://github.com/kate-solo/bootcamp_data_analytics_portfolio/tree/main/project_4_tableau_ibm_hr_employee_attrition",
-    "scene": "attrition",
-    "scene_text": "Two teams of nine: two people walk out of the unhappy one, one walks out of the happy one",
-    "problem": "Shows an HR team, in a Tableau dashboard, who leaves and what those people have in common.",
-    "result": "22.84%",
-    "means": "of the staff least satisfied with their job left, against 11.33% of the most satisfied.",
-    "note": "1,470 employees in IBM’s HR sample data. A link between the two, not a proven cause.",
-    "tools": ["Tableau", "Python", "Pandas"]
-  },
-  {
-    "name": "Price against rating",
-    "url": "https://github.com/kate-solo/bootcamp_data_analytics_portfolio/tree/main/project_3_eda_amazon_sales",
-    "scene": "prices",
-    "scene_text": "Price stacks of four products end up at very different heights while the stars above them stay level",
-    "problem": "Checks whether dearer products on Amazon earn better ratings.",
-    "result": "3.8 to 4.29",
-    "means": "is all the average rating moves across ten categories, while the average price runs from 360.72 to 24,840.19 rupees.",
-    "note": "1,465 product listings. A higher price does not buy a better rating.",
-    "tools": ["Python", "Pandas", "Matplotlib", "Seaborn"]
-  },
-  {
-    "name": "What a car should cost",
-    "url": "https://github.com/kate-solo/bootcamp_machine_learning_portfolio/blob/main/Linear%20Regression%20Project-2%20(Auto%20Scout%20Project)%20Student%20Raw%20-%20Done.ipynb",
-    "scene": "cars",
-    "scene_text": "Toy cars drive into a gauge with a question mark and come out with a price tag",
-    "problem": "Estimates the price of a car from its age, mileage, engine and equipment.",
-    "result": "0.910",
-    "means": "R² on cars the model had never seen, against 0.869 for plain linear regression.",
-    "note": "15,915 AutoScout24 listings, 3,183 of them kept back for the test. Lasso beat Ridge and Elastic Net.",
-    "tools": ["Python", "scikit-learn", "Pandas"]
-  },
-  {
-    "name": "Where games sell",
-    "url": "https://github.com/kate-solo/bootcamp_data_analytics_portfolio/tree/main/project_2_eda_video_game_sales",
-    "scene": "games",
-    "scene_text": "Discs are dealt onto four stacks for North America, Europe, Japan and the rest, the first one by far the tallest",
-    "problem": "Breaks the video game market down by region, platform, genre and publisher.",
-    "result": "~49%",
-    "means": "of global sales came from North America. Europe was second, Japan third.",
-    "note": "16,598 games. Action was the top genre, with ~19.5% of sales.",
-    "tools": ["Python", "Pandas", "Matplotlib", "Seaborn"]
-  }
-]
+{
+  "sql": [
+    {
+      "name": "Budgets that miss every year",
+      "url": "https://github.com/kate-solo/Budget-vs-Actual-SQL",
+      "scene": "darts",
+      "scene_text": "Three darts marked 2023, 2024 and 2025 all land on the same side of the bullseye",
+      "problem": "Finds which budget lines of Dutch municipalities miss their plan again and again.",
+      "result": "40%",
+      "means": "of the 2023 to 2025 spending budget sat on lines that missed by 5% or more in the same direction three years in a row.",
+      "note": "Almost all of that is overspending. If one year said nothing about the next, about 23% would miss like this.",
+      "tools": [
+        "SQL",
+        "DuckDB",
+        "dbt"
+      ],
+      "wide": true,
+      "fields": [
+        "SQL",
+        "Finance and banking"
+      ]
+    },
+    {
+      "name": "Which loan years went bad",
+      "url": "https://github.com/kate-solo/Loan-Vintage-Risk-SQL",
+      "scene": "vintage",
+      "scene_text": "Three stacks of written-off coins for 2011, 2020 and 2023 grow while a board counts to 36 months; 2023 ends highest",
+      "problem": "Compares lending years at the same loan age, because young loans always look safe.",
+      "result": "0.68%",
+      "means": "of the money lent in 2023 was written off after 36 months, against 0.13% for 2020.",
+      "note": "808,187 US small business loans. 2020 had government help; without 2020 and 2021 the best year is 2011, at 0.27%.",
+      "tools": [
+        "SQL",
+        "DuckDB",
+        "dbt"
+      ],
+      "fields": [
+        "SQL",
+        "Finance and banking"
+      ]
+    },
+    {
+      "name": "Payments that skip controls",
+      "url": "https://github.com/kate-solo/Purchase-to-Pay-Controls-SQL",
+      "scene": "match",
+      "scene_text": "Blocks marked Order, Goods and Invoice click together under a tick; once the goods are missing and a cross appears",
+      "problem": "Turns an auditor’s checklist into SQL, to show which payments to open first.",
+      "result": "7.0%",
+      "means": "of paid order items fail at least one of five internal controls. For services it is 60%.",
+      "note": "182,692 paid items of one company. An exception is a reason to look, not proof of a mistake.",
+      "tools": [
+        "SQL",
+        "DuckDB",
+        "dbt"
+      ],
+      "fields": [
+        "SQL",
+        "Finance and banking"
+      ]
+    },
+    {
+      "name": "Which customers to keep",
+      "url": "https://github.com/kate-solo/Insurance-Churn-Value-SQL",
+      "scene": "leavers",
+      "scene_text": "People walk out through a door; most carry a plus coin, about one in four a minus",
+      "problem": "Checks whether the car insurance customers who left had brought in money.",
+      "result": "23%",
+      "means": "of the policies that ended had cost the insurer more than was paid for them.",
+      "note": "14,968 ended policies. A quick look at the file gives 5%, because most of those years never started.",
+      "tools": [
+        "SQL",
+        "DuckDB",
+        "dbt"
+      ],
+      "fields": [
+        "SQL",
+        "Customers"
+      ]
+    },
+    {
+      "name": "Can this test be trusted?",
+      "url": "https://github.com/kate-solo/AB-Test-Audit-SQL",
+      "scene": "split",
+      "scene_text": "A fork deals balls into tubes A and B; A gets seven, B only four, and a cross appears",
+      "problem": "Checks whether A/B tests really showed their versions to equal numbers of people.",
+      "result": "15%",
+      "means": "of 32,485 real headline tests fail that basic fairness check.",
+      "note": "98% of the failures sit in one 200-day block. The query dated it to within a day of the owners’ own announcement.",
+      "tools": [
+        "SQL",
+        "DuckDB",
+        "dbt"
+      ],
+      "fields": [
+        "SQL",
+        "Customers"
+      ]
+    },
+    {
+      "name": "Fewer false alarms",
+      "url": "https://github.com/kate-solo/AML-Alert-Tuning-SQL",
+      "scene": "alerts",
+      "scene_text": "Ten alerts hang on a wall; a dial turns, six drop off, and the red one stays",
+      "problem": "Tunes the rules that flag possible money laundering, so investigators open fewer empty alerts.",
+      "result": "59%",
+      "means": "fewer alerts, with 866 suspicious account-days found instead of 872.",
+      "note": "Tested on three days the rules had never seen, in IBM’s synthetic data. It shows the method, not a real bank’s saving.",
+      "tools": [
+        "SQL",
+        "DuckDB",
+        "dbt"
+      ],
+      "fields": [
+        "SQL",
+        "Finance and banking"
+      ]
+    },
+    {
+      "name": "Where loan applications wait",
+      "url": "https://github.com/kate-solo/Loan-Process-Mining-SQL",
+      "scene": "waiting",
+      "scene_text": "A folder waits on a belt while a big clock spins; the stamp takes only a moment",
+      "problem": "Follows applications at a Dutch lender step by step, to see where the time goes.",
+      "result": "47 min",
+      "means": "of logged work in a process that takes 21.9 days. 83% of the waiting is for the customer.",
+      "note": "31,509 real applications and 1,202,267 logged steps.",
+      "tools": [
+        "SQL",
+        "DuckDB",
+        "dbt"
+      ],
+      "fields": [
+        "SQL",
+        "Finance and banking"
+      ]
+    },
+    {
+      "name": "Where bank loans get worse",
+      "url": "https://github.com/kate-solo/EU-Bank-Health-SQL",
+      "scene": "banks",
+      "scene_text": "A lens moves over a board of 49 columns and three of them rise",
+      "problem": "Looks behind the healthy European average for the loans that are getting worse.",
+      "result": "3 of 49",
+      "means": "combinations of country and loan type got worse on both warning signs, whichever single bank is left out.",
+      "note": "The clearest is small company loans in France: up in every quarter from September 2024 to June 2025.",
+      "tools": [
+        "SQL",
+        "DuckDB",
+        "dbt"
+      ],
+      "fields": [
+        "SQL",
+        "Finance and banking"
+      ]
+    },
+    {
+      "name": "What a wrong forecast is worth",
+      "url": "https://github.com/kate-solo/Power-Price-Forecast-SQL",
+      "scene": "wind",
+      "scene_text": "Wind turbines turn; glass forecast bars stand over shorter real ones; the gap is larger at noon, but more coins pile up in the evening",
+      "problem": "Prices the errors in Germany’s wind and solar forecasts, hour by hour.",
+      "result": "7.1%",
+      "means": "is the average miss, and it is worth most between 18:00 and 22:00, not at midday when it is largest.",
+      "note": "2023 to 2025. About €1.2 billion a year at day-ahead prices: a size estimate, not the real bill.",
+      "tools": [
+        "SQL",
+        "DuckDB",
+        "dbt"
+      ],
+      "fields": [
+        "SQL"
+      ]
+    }
+  ],
+  "earlier": [
+    {
+      "name": "Card fraud",
+      "url": "https://github.com/kate-solo/credit-card-fraud-detection",
+      "scene": "fraud",
+      "scene_text": "Bank cards ride a belt through a scanner; one turns red and is dropped into a tray",
+      "problem": "Spots fraud in card payments, where only 492 of 284,807 are fraudulent.",
+      "result": "0.806",
+      "means": "of its alerts are real fraud, up from 0.525. The model stayed the same; only the threshold moved.",
+      "note": "It still finds 0.847 of the fraud, against 0.867 before. Tested on 56,962 payments; the threshold was chosen on that same test set.",
+      "tools": [
+        "Python",
+        "scikit-learn",
+        "XGBoost",
+        "Keras",
+        "SMOTE"
+      ],
+      "wide": true,
+      "fields": [
+        "Python",
+        "Finance and banking"
+      ]
+    },
+    {
+      "name": "Why people quit",
+      "url": "https://github.com/kate-solo/bootcamp_data_analytics_portfolio/tree/main/project_4_tableau_ibm_hr_employee_attrition",
+      "scene": "attrition",
+      "scene_text": "Two teams of nine: two people walk out of the unhappy one, one walks out of the happy one",
+      "problem": "Shows an HR team, in a Tableau dashboard, who leaves and what those people have in common.",
+      "result": "22.84%",
+      "means": "of the staff least satisfied with their job left, against 11.33% of the most satisfied.",
+      "note": "1,470 employees in IBM’s HR sample data. A link between the two, not a proven cause.",
+      "tools": [
+        "Tableau",
+        "Python",
+        "Pandas"
+      ],
+      "fields": [
+        "Tableau"
+      ]
+    },
+    {
+      "name": "Price against rating",
+      "url": "https://github.com/kate-solo/bootcamp_data_analytics_portfolio/tree/main/project_3_eda_amazon_sales",
+      "scene": "prices",
+      "scene_text": "Price stacks of four products end up at very different heights while the stars above them stay level",
+      "problem": "Checks whether dearer products on Amazon earn better ratings.",
+      "result": "3.8 to 4.29",
+      "means": "is all the average rating moves across ten categories, while the average price runs from 360.72 to 24,840.19 rupees.",
+      "note": "1,465 product listings. A higher price does not buy a better rating.",
+      "tools": [
+        "Python",
+        "Pandas",
+        "Matplotlib",
+        "Seaborn"
+      ],
+      "fields": [
+        "Python"
+      ]
+    },
+    {
+      "name": "What a car should cost",
+      "url": "https://github.com/kate-solo/bootcamp_machine_learning_portfolio/blob/main/Linear%20Regression%20Project-2%20(Auto%20Scout%20Project)%20Student%20Raw%20-%20Done.ipynb",
+      "scene": "cars",
+      "scene_text": "Toy cars drive into a gauge with a question mark and come out with a price tag",
+      "problem": "Estimates the price of a car from its age, mileage, engine and equipment.",
+      "result": "0.910",
+      "means": "R² on cars the model had never seen, against 0.869 for plain linear regression.",
+      "note": "15,915 AutoScout24 listings, 3,183 of them kept back for the test. Lasso beat Ridge and Elastic Net.",
+      "tools": [
+        "Python",
+        "scikit-learn",
+        "Pandas"
+      ],
+      "fields": [
+        "Python"
+      ]
+    },
+    {
+      "name": "Where games sell",
+      "url": "https://github.com/kate-solo/bootcamp_data_analytics_portfolio/tree/main/project_2_eda_video_game_sales",
+      "scene": "games",
+      "scene_text": "Discs are dealt onto four stacks for North America, Europe, Japan and the rest, the first one by far the tallest",
+      "problem": "Breaks the video game market down by region, platform, genre and publisher.",
+      "result": "~49%",
+      "means": "of global sales came from North America. Europe was second, Japan third.",
+      "note": "16,598 games. Action was the top genre, with ~19.5% of sales.",
+      "tools": [
+        "Python",
+        "Pandas",
+        "Matplotlib",
+        "Seaborn"
+      ],
+      "fields": [
+        "Python"
+      ]
+    }
+  ]
+}

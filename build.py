@@ -2,15 +2,21 @@
 import json
 import sys
 from html import escape
+from itertools import count
 from pathlib import Path
 from string import Template
 
 ROOT = Path(__file__).parent
+COLOURS = 6
+# shown in this order; a field without a finished project stays off the page
+TOOLS = ["SQL", "Power BI", "Python", "Tableau"]
+SUBJECTS = ["Finance and banking", "Customers"]
 
 
-def project(p, i):
-    return f"""  <article class="band band--{i + 1}">
-    <div class="container">
+def project(p, colour):
+    kind = "band" if p.get("wide") else "tile"
+    return f"""  <article class="{kind} tone-{colour}" data-fields="{escape("|".join(p["fields"]))}">
+    <div class="{kind}__in">
       <div class="band__text">
         <h3>{escape(p["name"])}</h3>
         <p class="lead">{escape(p["problem"])}</p>
@@ -24,11 +30,40 @@ def project(p, i):
   </article>"""
 
 
+def group(projects, colours):
+    cards = [(p, project(p, next(colours) % COLOURS + 1)) for p in projects]
+    wide = "\n".join(html for p, html in cards if p.get("wide"))
+    tiles = "\n".join(html for p, html in cards if not p.get("wide"))
+    return f'{wide}\n<div class="tiles">\n{tiles}\n</div>'
+
+
+def tally(projects, fields):
+    counts = [(f, sum(f in p["fields"] for p in projects)) for f in fields]
+    return [(f, n) for f, n in counts if n]
+
+
+def filters(projects):
+    chips = [("All", len(projects))] + tally(projects, TOOLS + SUBJECTS)
+    return "\n".join(
+        f'      <button class="chip" type="button" data-show="{escape(f)}" aria-pressed="{str(f == "All").lower()}">{escape(f)} <span>{n}</span></button>'
+        for f, n in chips
+    )
+
+
 def build():
     projects = json.loads((ROOT / "projects.json").read_text())
+    everything = projects["sql"] + projects["earlier"]
+    unknown = {f for p in everything for f in p["fields"]} - set(TOOLS + SUBJECTS)
+    if unknown:
+        sys.exit(f"unknown field {unknown}")
+    colours = count()
     return Template((ROOT / "src/template.html").read_text()).substitute(
         css=(ROOT / "src/style.css").read_text(),
-        projects="\n".join(project(p, i) for i, p in enumerate(projects)),
+        count=len(everything),
+        tally="\n".join(f'        <li><a href="#projects" data-show="{escape(f)}"><strong>{n}</strong> {escape(f)}</a></li>' for f, n in tally(everything, TOOLS)),
+        filters=filters(everything),
+        sql=group(projects["sql"], colours),
+        earlier=group(projects["earlier"], colours),
     )
 
 

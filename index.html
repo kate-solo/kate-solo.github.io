@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kateryna Ipek, Data &amp; Business Analyst</title>
-<meta name="description" content="Data &amp; Business Analyst working in SQL and Power BI, with a finance foundation. Five projects, each with its measured result and its code.">
+<meta name="description" content="Data &amp; Business Analyst working in SQL and Power BI, with a finance foundation. 14 projects, each with its measured result and its code.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kateryna Ipek, Data &amp; Business Analyst">
-<meta property="og:description" content="Bring me your messy tables. Five projects, each with its measured result and its code.">
+<meta property="og:description" content="Bring me your messy tables. 14 projects, each with its measured result and its code.">
 <meta property="og:url" content="https://kate-solo.github.io/">
 <meta property="og:image" content="https://kate-solo.github.io/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -32,20 +32,20 @@
   color-scheme: light dark;
   --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 104px;
   --text-note: 1rem; --text-md: 1.0625rem; --text-lead: clamp(1.1875rem, 0.5vw + 1rem, 1.5rem);
-  --text-title: clamp(2.125rem, 2vw + 1.1rem, 3.25rem); --text-section: clamp(2.375rem, 3.6vw + 0.9rem, 4.75rem); --text-display: clamp(2.875rem, 6.7vw, 7rem); --text-result: clamp(4rem, 6.4vw + 0.75rem, 7.5rem);
+  --text-title: clamp(2.125rem, 2vw + 1.1rem, 3.25rem); --text-section: clamp(2.375rem, 3.6vw + 0.9rem, 4.75rem); --text-display: clamp(2.875rem, 6.7vw, 7rem); --text-result-tile: clamp(3.5rem, 4vw + 1rem, 5.5rem); --text-result: clamp(4rem, 6.4vw + 0.75rem, 7.5rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-short: 240ms;
   --container: 1440px; --gutter: 56px; --nav: 60px;
   --font-display: "Fraunces", Georgia, serif; --font-body: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
   --radius-pill: 999px;
   --color-paper: #fbfaff; --color-ink: #211f3d; --color-on-ink: #fbfaff; --color-focus: #1f2fc4; --color-ring: #fbfaff;
   --color-hero: #35d4a0; --color-toy: #ffd75e; --color-night: #2a2173; --color-on-night: #fbfaff; --color-shade: rgb(33 31 61 / 0.45);
-  --band-1: #9fd4ff; --band-2: #cdbcff; --band-3: #ffbfd6; --band-4: #cdee8b; --band-5: #ffbd9b;
+  --band-1: #9fd4ff; --band-2: #cdbcff; --band-3: #ffbfd6; --band-4: #cdee8b; --band-5: #ffbd9b; --band-6: #ffe08a;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --color-paper: #17142e; --color-ink: #f6f3ff; --color-on-ink: #211f3d; --color-focus: #ffd75e;
     --color-hero: #0b6b53; --color-toy: #8a6414; --color-night: #2a2173;
-    --band-1: #1f4d85; --band-2: #4c3f96; --band-3: #7d2f54; --band-4: #1b5a63; --band-5: #82402a;
+    --band-1: #1f4d85; --band-2: #4c3f96; --band-3: #7d2f54; --band-4: #1b5a63; --band-5: #82402a; --band-6: #6b5312;
   }
 }
 
@@ -97,6 +97,9 @@ a { color: inherit; }
 .portrait { display: block; width: clamp(220px, 25vw, 372px); height: auto; aspect-ratio: 1; border: 10px solid var(--color-ring); border-radius: 50%; object-fit: cover; box-shadow: 0 24px 40px -18px var(--color-shade); }
 .scene--hero { position: absolute; inset: 0; aspect-ratio: auto; }
 .scene--hero img { object-fit: cover; object-position: 50% 100%; }
+.tally { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); margin: var(--space-md) 0 0; padding: 0; list-style: none; font-size: var(--text-lead); font-weight: 600; }
+.tally a { display: inline-flex; align-items: baseline; gap: var(--space-xs); min-height: 44px; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
+.tally strong { font-family: var(--font-display); font-size: var(--text-title); font-weight: 600; line-height: 1; }
 
 /* background: the finance years on one page, the facts on the other */
 .record { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -105,19 +108,34 @@ a { color: inherit; }
 .record dl { display: grid; gap: var(--space-md); }
 .record dt { font-size: var(--text-lead); font-weight: 700; line-height: 1.3; }
 
-/* projects: one full-width stage each */
+/* projects: a full-width stage opens each group, the others take half a stage */
 .head { display: grid; gap: var(--space-md); padding-block: var(--space-3xl) var(--space-2xl); }
 .head .lead { max-width: 34em; }
-.band { background: var(--band); }
-.band--1 { --band: var(--band-1); } .band--2 { --band: var(--band-2); } .band--3 { --band: var(--band-3); } .band--4 { --band: var(--band-4); } .band--5 { --band: var(--band-5); }
-.band .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; padding-block: var(--space-2xl); }
-.band:nth-of-type(even) .container { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-.band:nth-of-type(even) .scene { order: -1; }
+.head--small { padding-block: var(--space-3xl) var(--space-xl); }
+.head--small h2 { font-size: var(--text-title); }
+.head[hidden], .band[hidden], .tile[hidden], .chips[hidden] { display: none; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.chip { min-height: 48px; padding: 0 var(--space-lg); border: 2px solid currentColor; border-radius: var(--radius-pill); background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.chip span { font-weight: 500; font-variant-numeric: tabular-nums; }
+.chip:hover { background: color-mix(in oklab, currentColor 14%, transparent); }
+.chip:active { transform: translateY(1px); }
+.chip[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-on-ink); }
+.band, .tile { background: var(--band); }
+.tone-1 { --band: var(--band-1); } .tone-2 { --band: var(--band-2); } .tone-3 { --band: var(--band-3); } .tone-4 { --band: var(--band-4); } .tone-5 { --band: var(--band-5); } .tone-6 { --band: var(--band-6); }
+.band__in { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; padding-block: var(--space-2xl); }
 .band__text { display: grid; justify-items: start; gap: var(--space-md); }
 .result { padding-top: var(--space-sm); font-size: var(--text-lead); font-weight: 600; line-height: 1.35; }
 .result strong { display: block; margin-bottom: var(--space-sm); font-family: var(--font-display); font-size: var(--text-result); font-weight: 600; line-height: 0.9; letter-spacing: -0.045em; white-space: nowrap; font-feature-settings: "lnum"; }
 .note { font-size: var(--text-note); }
-.band .btn { margin-top: var(--space-xs); }
+.band .btn, .tile .btn { margin-top: var(--space-xs); }
+.tiles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.tile__in { display: grid; align-content: start; gap: var(--space-lg); width: 100%; max-width: calc(var(--container) / 2); height: 100%; padding: var(--space-lg) var(--gutter) var(--space-2xl); }
+.tile .scene { order: -1; }
+.tile .result strong { font-size: var(--text-result-tile); }
+/* counted among the visible ones only, so a filtered page keeps its edges; a last one alone takes the whole row */
+.tile:nth-child(odd of :not([hidden])) .tile__in { margin-left: auto; }
+.tile:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) { grid-column: 1 / -1; }
+.tile:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) .tile__in { margin-inline: auto; }
 
 /* the last screen: night */
 .close { --color-ink: var(--color-on-night); --color-on-ink: var(--color-night); --color-focus: var(--color-on-night); background: var(--color-night); color: var(--color-on-night); }
@@ -127,20 +145,23 @@ a { color: inherit; }
 
 @media (max-width: 64rem) {
   :root { --gutter: 32px; --space-3xl: 72px; }
-  .record, .band .container, .band:nth-of-type(even) .container, .close .container { grid-template-columns: minmax(0, 1fr); }
+  .record, .band__in, .close .container { grid-template-columns: minmax(0, 1fr); }
   .record__toy .scene, .band .scene { width: 100%; max-width: 720px; margin-inline: auto; }
   .record__text { max-width: none; padding-inline: var(--gutter); }
   .band .scene { order: -1; }
-  .band .container { gap: var(--space-lg); padding-block: var(--space-xl) var(--space-2xl); }
+  .band__in { gap: var(--space-lg); padding-block: var(--space-xl) var(--space-2xl); }
 }
 @media (max-width: 48rem) {
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+  .tile:nth-child(n) .tile__in { max-width: none; margin-inline: 0; padding-block: var(--space-xl) var(--space-2xl); }
+  .chip { padding: 0 var(--space-md); }
   :root { --gutter: 20px; --space-3xl: 56px; --space-2xl: 48px; }
   .nav .nav__link { display: none; }
   .hero { min-height: 0; }
   .hero__text { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-lg) 360px; }
   .portrait { width: 184px; border-width: 7px; }
   .scene--hero img { top: auto; height: 360px; object-position: 0 100%; }
-  .band .scene, .record__toy .scene, .close .scene { width: calc(100% + 2 * var(--gutter)); max-width: none; margin-inline: calc(-1 * var(--gutter)); }
+  .band .scene, .tile .scene, .record__toy .scene, .close .scene { width: calc(100% + 2 * var(--gutter)); max-width: none; margin-inline: calc(-1 * var(--gutter)); }
   .record__toy .scene { width: 100%; margin-inline: 0; }
 }
 @media (max-width: 23rem) { .nav nav { gap: var(--space-xs); } .nav__name { font-size: 1.1875rem; } .pause { min-width: 8em; padding: 0 var(--space-xs); font-size: 0.9375rem; } }
@@ -150,7 +171,7 @@ a { color: inherit; }
   .btn, .pause { transition: none; }
   .btn:hover, .btn:active, .pause:active { transform: none; }
 }
-@media print { .nav, .actions { display: none; } .band { break-inside: avoid; } }
+@media print { .nav, .actions, .chips { display: none; } .band, .tile { break-inside: avoid; } }
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
@@ -172,11 +193,16 @@ a { color: inherit; }
       <h1>Bring me your messy tables.</h1>
       <p class="lead">I am <strong>Kateryna Ipek</strong>, a <strong>Data &amp; Business Analyst</strong> working in SQL and Power BI, with a foundation in finance.</p>
       <div class="actions">
-        <a class="btn btn--primary" href="#projects">See my projects</a>
+        <a class="btn btn--primary" href="#projects">See 14 projects</a>
         <a class="btn" href="https://www.linkedin.com/in/katerynaipek/">LinkedIn</a>
         <a class="btn" href="https://github.com/kate-solo">GitHub</a>
         <a class="btn" href="https://www.kaggle.com/katerynaipek">Kaggle</a>
       </div>
+      <ul class="tally" aria-label="Projects by tool">
+        <li><a href="#projects" data-show="SQL"><strong>9</strong> SQL</a></li>
+        <li><a href="#projects" data-show="Python"><strong>4</strong> Python</a></li>
+        <li><a href="#projects" data-show="Tableau"><strong>1</strong> Tableau</a></li>
+      </ul>
     </div>
   </div>
   <div class="scene scene--hero" data-scene="hero" role="img" aria-label="Loose table cells fly into a machine marked SQL, which throws out the empty ones; tidy tables ride on to a machine marked Power BI and leave it as reports"><picture><source media="(max-width: 48rem)" srcset="posters/hero-phone.webp" width="1000" height="720"><img src="posters/hero.webp" alt="" width="2400" height="1280"></picture></div>
@@ -196,11 +222,141 @@ a { color: inherit; }
 </section>
 <section class="projects" id="projects">
   <div class="container head">
-    <h2>Five messy tables, sorted</h2>
+    <h2>14 messy tables, sorted</h2>
     <p class="lead">Each toy acts out its project, and every number is copied from the code behind it.</p>
+    <div class="chips" role="group" aria-label="Show projects" hidden>
+      <button class="chip" type="button" data-show="All" aria-pressed="true">All <span>14</span></button>
+      <button class="chip" type="button" data-show="SQL" aria-pressed="false">SQL <span>9</span></button>
+      <button class="chip" type="button" data-show="Python" aria-pressed="false">Python <span>4</span></button>
+      <button class="chip" type="button" data-show="Tableau" aria-pressed="false">Tableau <span>1</span></button>
+      <button class="chip" type="button" data-show="Finance and banking" aria-pressed="false">Finance and banking <span>7</span></button>
+      <button class="chip" type="button" data-show="Customers" aria-pressed="false">Customers <span>2</span></button>
+    </div>
   </div>
-  <article class="band band--1">
-    <div class="container">
+  <article class="band tone-1" data-fields="SQL|Finance and banking">
+    <div class="band__in">
+      <div class="band__text">
+        <h3>Budgets that miss every year</h3>
+        <p class="lead">Finds which budget lines of Dutch municipalities miss their plan again and again.</p>
+        <p class="result"><strong>40%</strong> of the 2023 to 2025 spending budget sat on lines that missed by 5% or more in the same direction three years in a row.</p>
+        <p class="note">Almost all of that is overspending. If one year said nothing about the next, about 23% would miss like this.</p>
+        <p class="note">Made with SQL, DuckDB, dbt.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/Budget-vs-Actual-SQL">See the code<span class="sr">: Budgets that miss every year</span></a>
+      </div>
+      <div class="scene" data-scene="darts" role="img" aria-label="Three darts marked 2023, 2024 and 2025 all land on the same side of the bullseye"><img src="posters/darts.webp" alt="" width="1200" height="800" loading="lazy"></div>
+    </div>
+  </article>
+<div class="tiles">
+  <article class="tile tone-2" data-fields="SQL|Finance and banking">
+    <div class="tile__in">
+      <div class="band__text">
+        <h3>Which loan years went bad</h3>
+        <p class="lead">Compares lending years at the same loan age, because young loans always look safe.</p>
+        <p class="result"><strong>0.68%</strong> of the money lent in 2023 was written off after 36 months, against 0.13% for 2020.</p>
+        <p class="note">808,187 US small business loans. 2020 had government help; without 2020 and 2021 the best year is 2011, at 0.27%.</p>
+        <p class="note">Made with SQL, DuckDB, dbt.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/Loan-Vintage-Risk-SQL">See the code<span class="sr">: Which loan years went bad</span></a>
+      </div>
+      <div class="scene" data-scene="vintage" role="img" aria-label="Three stacks of written-off coins for 2011, 2020 and 2023 grow while a board counts to 36 months; 2023 ends highest"><img src="posters/vintage.webp" alt="" width="1200" height="800" loading="lazy"></div>
+    </div>
+  </article>
+  <article class="tile tone-3" data-fields="SQL|Finance and banking">
+    <div class="tile__in">
+      <div class="band__text">
+        <h3>Payments that skip controls</h3>
+        <p class="lead">Turns an auditor’s checklist into SQL, to show which payments to open first.</p>
+        <p class="result"><strong>7.0%</strong> of paid order items fail at least one of five internal controls. For services it is 60%.</p>
+        <p class="note">182,692 paid items of one company. An exception is a reason to look, not proof of a mistake.</p>
+        <p class="note">Made with SQL, DuckDB, dbt.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/Purchase-to-Pay-Controls-SQL">See the code<span class="sr">: Payments that skip controls</span></a>
+      </div>
+      <div class="scene" data-scene="match" role="img" aria-label="Blocks marked Order, Goods and Invoice click together under a tick; once the goods are missing and a cross appears"><img src="posters/match.webp" alt="" width="1200" height="800" loading="lazy"></div>
+    </div>
+  </article>
+  <article class="tile tone-4" data-fields="SQL|Customers">
+    <div class="tile__in">
+      <div class="band__text">
+        <h3>Which customers to keep</h3>
+        <p class="lead">Checks whether the car insurance customers who left had brought in money.</p>
+        <p class="result"><strong>23%</strong> of the policies that ended had cost the insurer more than was paid for them.</p>
+        <p class="note">14,968 ended policies. A quick look at the file gives 5%, because most of those years never started.</p>
+        <p class="note">Made with SQL, DuckDB, dbt.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/Insurance-Churn-Value-SQL">See the code<span class="sr">: Which customers to keep</span></a>
+      </div>
+      <div class="scene" data-scene="leavers" role="img" aria-label="People walk out through a door; most carry a plus coin, about one in four a minus"><img src="posters/leavers.webp" alt="" width="1200" height="800" loading="lazy"></div>
+    </div>
+  </article>
+  <article class="tile tone-5" data-fields="SQL|Customers">
+    <div class="tile__in">
+      <div class="band__text">
+        <h3>Can this test be trusted?</h3>
+        <p class="lead">Checks whether A/B tests really showed their versions to equal numbers of people.</p>
+        <p class="result"><strong>15%</strong> of 32,485 real headline tests fail that basic fairness check.</p>
+        <p class="note">98% of the failures sit in one 200-day block. The query dated it to within a day of the owners’ own announcement.</p>
+        <p class="note">Made with SQL, DuckDB, dbt.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/AB-Test-Audit-SQL">See the code<span class="sr">: Can this test be trusted?</span></a>
+      </div>
+      <div class="scene" data-scene="split" role="img" aria-label="A fork deals balls into tubes A and B; A gets seven, B only four, and a cross appears"><img src="posters/split.webp" alt="" width="1200" height="800" loading="lazy"></div>
+    </div>
+  </article>
+  <article class="tile tone-6" data-fields="SQL|Finance and banking">
+    <div class="tile__in">
+      <div class="band__text">
+        <h3>Fewer false alarms</h3>
+        <p class="lead">Tunes the rules that flag possible money laundering, so investigators open fewer empty alerts.</p>
+        <p class="result"><strong>59%</strong> fewer alerts, with 866 suspicious account-days found instead of 872.</p>
+        <p class="note">Tested on three days the rules had never seen, in IBM’s synthetic data. It shows the method, not a real bank’s saving.</p>
+        <p class="note">Made with SQL, DuckDB, dbt.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/AML-Alert-Tuning-SQL">See the code<span class="sr">: Fewer false alarms</span></a>
+      </div>
+      <div class="scene" data-scene="alerts" role="img" aria-label="Ten alerts hang on a wall; a dial turns, six drop off, and the red one stays"><img src="posters/alerts.webp" alt="" width="1200" height="800" loading="lazy"></div>
+    </div>
+  </article>
+  <article class="tile tone-1" data-fields="SQL|Finance and banking">
+    <div class="tile__in">
+      <div class="band__text">
+        <h3>Where loan applications wait</h3>
+        <p class="lead">Follows applications at a Dutch lender step by step, to see where the time goes.</p>
+        <p class="result"><strong>47 min</strong> of logged work in a process that takes 21.9 days. 83% of the waiting is for the customer.</p>
+        <p class="note">31,509 real applications and 1,202,267 logged steps.</p>
+        <p class="note">Made with SQL, DuckDB, dbt.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/Loan-Process-Mining-SQL">See the code<span class="sr">: Where loan applications wait</span></a>
+      </div>
+      <div class="scene" data-scene="waiting" role="img" aria-label="A folder waits on a belt while a big clock spins; the stamp takes only a moment"><img src="posters/waiting.webp" alt="" width="1200" height="800" loading="lazy"></div>
+    </div>
+  </article>
+  <article class="tile tone-2" data-fields="SQL|Finance and banking">
+    <div class="tile__in">
+      <div class="band__text">
+        <h3>Where bank loans get worse</h3>
+        <p class="lead">Looks behind the healthy European average for the loans that are getting worse.</p>
+        <p class="result"><strong>3 of 49</strong> combinations of country and loan type got worse on both warning signs, whichever single bank is left out.</p>
+        <p class="note">The clearest is small company loans in France: up in every quarter from September 2024 to June 2025.</p>
+        <p class="note">Made with SQL, DuckDB, dbt.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/EU-Bank-Health-SQL">See the code<span class="sr">: Where bank loans get worse</span></a>
+      </div>
+      <div class="scene" data-scene="banks" role="img" aria-label="A lens moves over a board of 49 columns and three of them rise"><img src="posters/banks.webp" alt="" width="1200" height="800" loading="lazy"></div>
+    </div>
+  </article>
+  <article class="tile tone-3" data-fields="SQL">
+    <div class="tile__in">
+      <div class="band__text">
+        <h3>What a wrong forecast is worth</h3>
+        <p class="lead">Prices the errors in Germany’s wind and solar forecasts, hour by hour.</p>
+        <p class="result"><strong>7.1%</strong> is the average miss, and it is worth most between 18:00 and 22:00, not at midday when it is largest.</p>
+        <p class="note">2023 to 2025. About €1.2 billion a year at day-ahead prices: a size estimate, not the real bill.</p>
+        <p class="note">Made with SQL, DuckDB, dbt.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/Power-Price-Forecast-SQL">See the code<span class="sr">: What a wrong forecast is worth</span></a>
+      </div>
+      <div class="scene" data-scene="wind" role="img" aria-label="Wind turbines turn; glass forecast bars stand over shorter real ones; the gap is larger at noon, but more coins pile up in the evening"><img src="posters/wind.webp" alt="" width="1200" height="800" loading="lazy"></div>
+    </div>
+  </article>
+</div>
+  <div class="container head head--small" id="earlier">
+    <h2>Earlier, in Python and Tableau</h2>
+  </div>
+  <article class="band tone-4" data-fields="Python|Finance and banking">
+    <div class="band__in">
       <div class="band__text">
         <h3>Card fraud</h3>
         <p class="lead">Spots fraud in card payments, where only 492 of 284,807 are fraudulent.</p>
@@ -212,8 +368,9 @@ a { color: inherit; }
       <div class="scene" data-scene="fraud" role="img" aria-label="Bank cards ride a belt through a scanner; one turns red and is dropped into a tray"><img src="posters/fraud.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
-  <article class="band band--2">
-    <div class="container">
+<div class="tiles">
+  <article class="tile tone-5" data-fields="Tableau">
+    <div class="tile__in">
       <div class="band__text">
         <h3>Why people quit</h3>
         <p class="lead">Shows an HR team, in a Tableau dashboard, who leaves and what those people have in common.</p>
@@ -225,8 +382,8 @@ a { color: inherit; }
       <div class="scene" data-scene="attrition" role="img" aria-label="Two teams of nine: two people walk out of the unhappy one, one walks out of the happy one"><img src="posters/attrition.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
-  <article class="band band--3">
-    <div class="container">
+  <article class="tile tone-6" data-fields="Python">
+    <div class="tile__in">
       <div class="band__text">
         <h3>Price against rating</h3>
         <p class="lead">Checks whether dearer products on Amazon earn better ratings.</p>
@@ -238,8 +395,8 @@ a { color: inherit; }
       <div class="scene" data-scene="prices" role="img" aria-label="Price stacks of four products end up at very different heights while the stars above them stay level"><img src="posters/prices.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
-  <article class="band band--4">
-    <div class="container">
+  <article class="tile tone-1" data-fields="Python">
+    <div class="tile__in">
       <div class="band__text">
         <h3>What a car should cost</h3>
         <p class="lead">Estimates the price of a car from its age, mileage, engine and equipment.</p>
@@ -251,8 +408,8 @@ a { color: inherit; }
       <div class="scene" data-scene="cars" role="img" aria-label="Toy cars drive into a gauge with a question mark and come out with a price tag"><img src="posters/cars.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
-  <article class="band band--5">
-    <div class="container">
+  <article class="tile tone-2" data-fields="Python">
+    <div class="tile__in">
       <div class="band__text">
         <h3>Where games sell</h3>
         <p class="lead">Breaks the video game market down by region, platform, genre and publisher.</p>
@@ -264,6 +421,7 @@ a { color: inherit; }
       <div class="scene" data-scene="games" role="img" aria-label="Discs are dealt onto four stacks for North America, Europe, Japan and the rest, the first one by far the tallest"><img src="posters/games.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
+</div>
 </section>
 </main>
 <footer class="close" id="contact">
@@ -282,6 +440,14 @@ a { color: inherit; }
   </div>
 </footer>
 <script type="module">
+const chips = [...document.querySelectorAll('.chip')], cards = [...document.querySelectorAll('[data-fields]')], earlier = document.querySelector('#earlier');
+const show = (field) => {
+  chips.forEach((c) => c.setAttribute('aria-pressed', c.dataset.show === field));
+  cards.forEach((c) => { c.hidden = field !== 'All' && !c.dataset.fields.split('|').includes(field); });
+  earlier.hidden = !cards.some((c) => !c.hidden && earlier.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING);
+};
+chips[0].parentElement.hidden = false;
+document.querySelectorAll('[data-show]').forEach((el) => el.addEventListener('click', () => show(el.dataset.show)));
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   import('./js/stage.js').then((m) => m.start(document.querySelectorAll('[data-scene]'), document.querySelector('.pause'))).catch(() => {});
 }

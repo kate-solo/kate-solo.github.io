@@ -9,6 +9,8 @@ python3 build.py          # writes index.html (Python 3.12 or newer, no packages
 python3 build.py --check  # fails if index.html is out of date
 ```
 
+`fields` decides the counts at the top and the filter; "Power BI" appears by itself with the first project that has it.
+
 Every number is copied from the repository its card links to. The text around the projects is in `src/template.html`,
 the design in `src/style.css`, the 3D toys in `js/scenes.js`. After changing a toy, `node tools/posters.mjs` redraws
 the still pictures shown to visitors who switched motion off or whose device cannot draw 3D.
