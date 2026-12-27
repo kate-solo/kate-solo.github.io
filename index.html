@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kateryna Ipek, Data &amp; Business Analyst</title>
-<meta name="description" content="Data &amp; Business Analyst working in SQL and Power BI, with a finance foundation. 18 projects, each with its measured result and its code.">
+<meta name="description" content="Data &amp; Business Analyst working in SQL and Power BI, with a finance foundation. 19 projects, each with its measured result and its code.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kateryna Ipek, Data &amp; Business Analyst">
-<meta property="og:description" content="Bring me your messy tables. 18 projects, each with its measured result and its code.">
+<meta property="og:description" content="Bring me your messy tables. 19 projects, each with its measured result and its code.">
 <meta property="og:url" content="https://kate-solo.github.io/">
 <meta property="og:image" content="https://kate-solo.github.io/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -212,13 +212,13 @@ a { color: inherit; }
       <h1>Bring me your messy tables.</h1>
       <p class="lead">I am <strong>Kateryna Ipek</strong>, a <strong>Data &amp; Business Analyst</strong> working in SQL and Power BI, with a foundation in finance.</p>
       <div class="actions">
-        <a class="btn btn--primary" href="#projects">See 18 projects</a>
+        <a class="btn btn--primary" href="#projects">See 19 projects</a>
         <a class="btn" href="https://www.linkedin.com/in/katerynaipek/">LinkedIn</a>
         <a class="btn" href="https://github.com/kate-solo">GitHub</a>
         <a class="btn" href="https://www.kaggle.com/katerynaipek">Kaggle</a>
       </div>
       <ul class="tally" aria-label="Projects by tool">
-        <li><a href="#projects" data-show="SQL"><strong>12</strong> SQL</a></li>
+        <li><a href="#projects" data-show="SQL"><strong>13</strong> SQL</a></li>
         <li><a href="#projects" data-show="Power BI"><strong>6</strong> Power BI</a></li>
         <li><a href="#projects" data-show="Python"><strong>4</strong> Python</a></li>
         <li><a href="#projects" data-show="Tableau"><strong>2</strong> Tableau</a></li>
@@ -242,15 +242,15 @@ a { color: inherit; }
 </section>
 <section class="projects" id="projects">
   <div class="container head">
-    <h2>18 messy tables, sorted</h2>
+    <h2>19 messy tables, sorted</h2>
     <p class="lead">Each toy acts out its project, and every number is copied from the code behind it.</p>
     <div class="chips" role="group" aria-label="Show projects" hidden>
-      <button class="chip" type="button" data-show="All" aria-pressed="true">All <span>18</span></button>
-      <button class="chip" type="button" data-show="SQL" aria-pressed="false">SQL <span>12</span></button>
+      <button class="chip" type="button" data-show="All" aria-pressed="true">All <span>19</span></button>
+      <button class="chip" type="button" data-show="SQL" aria-pressed="false">SQL <span>13</span></button>
       <button class="chip" type="button" data-show="Power BI" aria-pressed="false">Power BI <span>6</span></button>
       <button class="chip" type="button" data-show="Python" aria-pressed="false">Python <span>4</span></button>
       <button class="chip" type="button" data-show="Tableau" aria-pressed="false">Tableau <span>2</span></button>
-      <button class="chip" type="button" data-show="Finance and banking" aria-pressed="false">Finance and banking <span>9</span></button>
+      <button class="chip" type="button" data-show="Finance and banking" aria-pressed="false">Finance and banking <span>10</span></button>
       <button class="chip" type="button" data-show="Customers" aria-pressed="false">Customers <span>2</span></button>
     </div>
   </div>
@@ -424,6 +424,19 @@ a { color: inherit; }
   <article class="tile tone-3" data-fields="SQL|Finance and banking">
     <div class="tile__in">
       <div class="band__text">
+        <h3>Which late loans to call first</h3>
+        <p class="lead">Follows loans that are 30, 60 and 90 days late, and shows which ones a bank should call first.</p>
+        <p class="result"><strong>72%</strong> of late payroll-loan money slides from 30 to 60 days late within a month. For car loans it is 42%, although they are late far more often.</p>
+        <p class="note">142 months of public data from every supervised lender in Colombia. It holds in all 12 years and inside all 7 lenders with enough of both loans.</p>
+        <p class="note">Made with SQL, DuckDB, dbt.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/Loan-Delinquency-Aging-SQL">See the code<span class="sr">: Which late loans to call first</span></a>
+      </div>
+      <div class="scene" data-scene="aging" role="img" aria-label="Two piles of ten coins stand at 30 days late; seven payroll-loan coins slide on to 60 days, but only four car-loan coins do"><img src="posters/aging.webp" alt="" width="1200" height="800" loading="lazy"></div>
+    </div>
+  </article>
+  <article class="tile tone-4" data-fields="SQL|Finance and banking">
+    <div class="tile__in">
+      <div class="band__text">
         <h3>Payments that skip controls</h3>
         <p class="lead">Turns an auditor’s checklist into SQL, to show which payments to open first.</p>
         <p class="result"><strong>7.0%</strong> of paid order items fail at least one of five internal controls. For services it is 60%.</p>
@@ -434,7 +447,7 @@ a { color: inherit; }
       <div class="scene" data-scene="match" role="img" aria-label="Blocks marked Order, Goods and Invoice click together under a tick; once the goods are missing and a cross appears"><img src="posters/match.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
-  <article class="tile tone-4" data-fields="SQL|Finance and banking">
+  <article class="tile tone-5" data-fields="SQL|Finance and banking">
     <div class="tile__in">
       <div class="band__text">
         <h3>Bank reconciliation without guessing</h3>
@@ -447,7 +460,7 @@ a { color: inherit; }
       <div class="scene" data-scene="recon" role="img" aria-label="Blocks fly out of a bank and a ledger and lock into nine pairs; the tenth pair does not fit and gets a question mark"><img src="posters/recon.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
-  <article class="tile tone-5" data-fields="SQL">
+  <article class="tile tone-6" data-fields="SQL">
     <div class="tile__in">
       <div class="band__text">
         <h3>The gas tenders nobody enters</h3>
@@ -460,7 +473,7 @@ a { color: inherit; }
       <div class="scene" data-scene="bidders" role="img" aria-label="Three suppliers step up and bid for electricity; the three places in front of the gas flame stay empty"><img src="posters/bidders.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
-  <article class="tile tone-6" data-fields="SQL|Customers">
+  <article class="tile tone-1" data-fields="SQL|Customers">
     <div class="tile__in">
       <div class="band__text">
         <h3>Can this test be trusted?</h3>
@@ -473,7 +486,7 @@ a { color: inherit; }
       <div class="scene" data-scene="split" role="img" aria-label="A fork deals balls into tubes A and B; A gets seven, B only four, and a cross appears"><img src="posters/split.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
-  <article class="tile tone-1" data-fields="SQL|Finance and banking">
+  <article class="tile tone-2" data-fields="SQL|Finance and banking">
     <div class="tile__in">
       <div class="band__text">
         <h3>Fewer false alarms</h3>
@@ -486,7 +499,7 @@ a { color: inherit; }
       <div class="scene" data-scene="alerts" role="img" aria-label="Ten alerts hang on a wall; a dial turns, six drop off, and the red one stays"><img src="posters/alerts.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
-  <article class="tile tone-2" data-fields="SQL|Finance and banking">
+  <article class="tile tone-3" data-fields="SQL|Finance and banking">
     <div class="tile__in">
       <div class="band__text">
         <h3>Where loan applications wait</h3>
@@ -503,7 +516,7 @@ a { color: inherit; }
   <div class="container head head--small" id="earlier">
     <h2>Earlier, in Python</h2>
   </div>
-  <article class="band tone-3" data-fields="Python|Finance and banking">
+  <article class="band tone-4" data-fields="Python|Finance and banking">
     <div class="band__in">
       <div class="band__text">
         <h3>Card fraud</h3>
@@ -517,7 +530,7 @@ a { color: inherit; }
     </div>
   </article>
 <div class="tiles">
-  <article class="tile tone-4" data-fields="Python">
+  <article class="tile tone-5" data-fields="Python">
     <div class="tile__in">
       <div class="band__text">
         <h3>Price against rating</h3>
@@ -530,7 +543,7 @@ a { color: inherit; }
       <div class="scene" data-scene="prices" role="img" aria-label="Price stacks of four products end up at very different heights while the stars above them stay level"><img src="posters/prices.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
-  <article class="tile tone-5" data-fields="Python">
+  <article class="tile tone-6" data-fields="Python">
     <div class="tile__in">
       <div class="band__text">
         <h3>What a car should cost</h3>
@@ -543,7 +556,7 @@ a { color: inherit; }
       <div class="scene" data-scene="cars" role="img" aria-label="Toy cars drive into a gauge with a question mark and come out with a price tag"><img src="posters/cars.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
-  <article class="tile tone-6" data-fields="Python">
+  <article class="tile tone-1" data-fields="Python">
     <div class="tile__in">
       <div class="band__text">
         <h3>Where games sell</h3>

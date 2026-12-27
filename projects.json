@@ -316,6 +316,25 @@
       }
     },
     {
+      "name": "Which late loans to call first",
+      "url": "https://github.com/kate-solo/Loan-Delinquency-Aging-SQL",
+      "scene": "aging",
+      "scene_text": "Two piles of ten coins stand at 30 days late; seven payroll-loan coins slide on to 60 days, but only four car-loan coins do",
+      "problem": "Follows loans that are 30, 60 and 90 days late, and shows which ones a bank should call first.",
+      "result": "72%",
+      "means": "of late payroll-loan money slides from 30 to 60 days late within a month. For car loans it is 42%, although they are late far more often.",
+      "note": "142 months of public data from every supervised lender in Colombia. It holds in all 12 years and inside all 7 lenders with enough of both loans.",
+      "tools": [
+        "SQL",
+        "DuckDB",
+        "dbt"
+      ],
+      "fields": [
+        "SQL",
+        "Finance and banking"
+      ]
+    },
+    {
       "name": "Payments that skip controls",
       "url": "https://github.com/kate-solo/Purchase-to-Pay-Controls-SQL",
       "scene": "match",

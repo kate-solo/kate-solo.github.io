@@ -457,6 +457,29 @@ export const scenes = {
     };
   } },
 
+  // late loans: ten coins on each 30-day pile; seven payroll coins but only four car coins slide on to 60 days
+  aging: { still: 8.4, yaw: -0.16, look: [0, 1.5, 0], build(g) {
+    put(g, box(6.7, 0.28, 2.1, C.ink, 0.13), 0, 0.14, 0);
+    const sides = [['Payroll loan', -1.75, 7, '72%'], ['Car loan', 1.75, 4, '42%']], calm = new T.Color(C.white), bad = new T.Color(C.red), good = new T.Color(C.mint);
+    const rows = sides.map(([name, x, n, share], i) => {
+      put(g, plate(name, i ? 1.5 : 2, 0.46, C.butter, { size: 0.29, d: 0.08, r: 0.12 }), x, 0.26, 1.62);
+      [-0.72, 0.72].forEach((d, k) => put(g, plate(k ? '60 days' : '30 days', 1.16, 0.4, C.white, { size: 0.25, d: 0.06, r: 0.1 }), x + d, 0.52, 0.84));
+      const coins = range(10).map((k) => { const m = put(g, cyl(0.54, 0.17, new T.MeshStandardMaterial({ roughness: 0.42 })), x - 0.72, 0, 0), go = 9 - k; return { m, home: 0.37 + k * 0.178, moves: go < n, to: 0.37 + go * 0.178, at: 0.16 + go * 0.055 }; });
+      return { x, coins, flag: put(g, plate(share, 1.06, 0.56, C.white, { size: 0.36, d: 0.12, r: 0.16 }), x + 0.72, 0.37 + n * 0.178 + 0.36, 0) };
+    });
+    return (t) => {
+      const p = (t / 11) % 1, start = s(p, 0.02, 0.1), end = s(p, 0.93, 0.98);
+      rows.forEach(({ x, coins, flag }, i) => {
+        coins.forEach(({ m, home, moves, to, at }) => {
+          const k = moves ? s(p, at, at + 0.07) : 0;
+          m.position.set(x - 0.72 + 1.44 * k, lerp(lerp(home, to, k) + 0.7 * arc(k), 0.2, end), 0); size(m, start * (1 - end));
+          m.material.color.lerpColors(calm, moves ? bad : good, moves ? k : s(p, 0.58, 0.64));
+        });
+        size(flag, pop(s(p, 0.6 + i * 0.04, 0.66 + i * 0.04)) * (1 - end)); flag.rotation.z = 0.05 * Math.sin(t * 2.2 + i);
+      });
+    };
+  } },
+
   // energy tenders: suppliers come and bid for electricity; the places in front of the gas flame stay empty
   bidders: { still: 7.4, yaw: -0.16, look: [0, 1.6, 0], build(g) {
     put(g, box(6.1, 0.28, 2.8, C.ink, 0.13), 0, 0.14, 0);
