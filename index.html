@@ -219,7 +219,7 @@ a { color: inherit; }
       </div>
       <ul class="tally" aria-label="Projects by tool">
         <li><a href="#projects" data-show="SQL"><strong>13</strong> SQL</a></li>
-        <li><a href="#projects" data-show="Power BI"><strong>7</strong> Power BI</a></li>
+        <li><a href="#projects" data-show="Power BI"><strong>8</strong> Power BI</a></li>
         <li><a href="#projects" data-show="Python"><strong>4</strong> Python</a></li>
         <li><a href="#projects" data-show="Tableau"><strong>2</strong> Tableau</a></li>
       </ul>
@@ -247,7 +247,7 @@ a { color: inherit; }
     <div class="chips" role="group" aria-label="Show projects" hidden>
       <button class="chip" type="button" data-show="All" aria-pressed="true">All <span>19</span></button>
       <button class="chip" type="button" data-show="SQL" aria-pressed="false">SQL <span>13</span></button>
-      <button class="chip" type="button" data-show="Power BI" aria-pressed="false">Power BI <span>7</span></button>
+      <button class="chip" type="button" data-show="Power BI" aria-pressed="false">Power BI <span>8</span></button>
       <button class="chip" type="button" data-show="Python" aria-pressed="false">Python <span>4</span></button>
       <button class="chip" type="button" data-show="Tableau" aria-pressed="false">Tableau <span>2</span></button>
       <button class="chip" type="button" data-show="Finance and banking" aria-pressed="false">Finance and banking <span>10</span></button>
@@ -420,6 +420,27 @@ a { color: inherit; }
       </div>
     </div>
   </article>
+  <article class="band tone-5" data-fields="SQL|Power BI|Finance and banking">
+    <div class="band__in">
+      <div class="band__text">
+        <h3>Bank reconciliation without guessing</h3>
+        <p class="lead">Matches bank lines to ledger entries step by step, and leaves the doubtful ones to a person.</p>
+        <p class="result"><strong>90%</strong> of 16,492 bank lines matched automatically, with 0 wrong matches. The usual shortcut gets 12% of its matches wrong.</p>
+        <p class="note">Synthetic data, so every match could be checked. On 20 further data sets about one match in 5,516 was wrong.</p>
+        <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/Bank-Reconciliation-SQL">See the code<span class="sr">: Bank reconciliation without guessing</span></a>
+      </div>
+      <div class="scene" data-scene="recon" role="img" aria-label="Blocks fly out of a bank and a ledger and lock into nine pairs; the tenth pair does not fit and gets a question mark"><img src="posters/recon.webp" alt="" width="1200" height="800" loading="lazy"></div>
+      <div class="report" role="group" aria-label="Power BI pages: Bank reconciliation without guessing">
+        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">What settles</button><button class="chip" type="button" aria-pressed="false">What is left</button><button class="chip" type="button" aria-pressed="false">Why not guess</button></div><a href="https://github.com/kate-solo/Bank-Reconciliation-SQL#power-bi-report">Get the Power BI file<span class="sr">: Bank reconciliation without guessing</span></a></div>
+        <ul class="report__track">
+          <li><a href="reports/settles-1-2000.webp"><img src="reports/settles-1-1000.webp" srcset="reports/settles-1-1000.webp 1000w, reports/settles-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “What settles”: 90% of 16,492 bank lines settle themselves, without a wrong match" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/settles-2-2000.webp"><img src="reports/settles-2-1000.webp" srcset="reports/settles-2-1000.webp 1000w, reports/settles-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “What is left”: 1,573 lines are left, and twelve customers cause the largest group" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/settles-3-2000.webp"><img src="reports/settles-3-1000.webp" srcset="reports/settles-3-1000.webp 1000w, reports/settles-3-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Why not guess”: Guessing by the closest date gets 12% of the matches wrong" width="2000" height="1122" loading="lazy"></a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
   <article class="band tone-1" data-fields="SQL|Power BI|Customers">
     <div class="band__in">
       <div class="band__text">
@@ -466,19 +487,6 @@ a { color: inherit; }
         <a class="btn btn--primary" href="https://github.com/kate-solo/Purchase-to-Pay-Controls-SQL">See the code<span class="sr">: Payments that skip controls</span></a>
       </div>
       <div class="scene" data-scene="match" role="img" aria-label="Blocks marked Order, Goods and Invoice click together under a tick; once the goods are missing and a cross appears"><img src="posters/match.webp" alt="" width="1200" height="800" loading="lazy"></div>
-    </div>
-  </article>
-  <article class="tile tone-5" data-fields="SQL|Finance and banking">
-    <div class="tile__in">
-      <div class="band__text">
-        <h3>Bank reconciliation without guessing</h3>
-        <p class="lead">Matches bank lines to ledger entries step by step, and leaves the doubtful ones to a person.</p>
-        <p class="result"><strong>90%</strong> of 16,492 bank lines matched automatically, with 0 wrong matches. The usual shortcut gets 12% of its matches wrong.</p>
-        <p class="note">Synthetic data, so every match could be checked. On 20 further data sets about one match in 5,516 was wrong.</p>
-        <p class="note">Made with SQL, DuckDB, dbt.</p>
-        <a class="btn btn--primary" href="https://github.com/kate-solo/Bank-Reconciliation-SQL">See the code<span class="sr">: Bank reconciliation without guessing</span></a>
-      </div>
-      <div class="scene" data-scene="recon" role="img" aria-label="Blocks fly out of a bank and a ledger and lock into nine pairs; the tenth pair does not fit and gets a question mark"><img src="posters/recon.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
   <article class="tile tone-6" data-fields="SQL">

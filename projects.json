@@ -365,12 +365,34 @@
       "tools": [
         "SQL",
         "DuckDB",
-        "dbt"
+        "dbt",
+        "Power BI"
       ],
       "fields": [
         "SQL",
+        "Power BI",
         "Finance and banking"
-      ]
+      ],
+      "wide": true,
+      "report": {
+        "tool": "Power BI",
+        "at": "power-bi-report",
+        "picture": "settles",
+        "pages": [
+          {
+            "name": "What settles",
+            "says": "90% of 16,492 bank lines settle themselves, without a wrong match"
+          },
+          {
+            "name": "What is left",
+            "says": "1,573 lines are left, and twelve customers cause the largest group"
+          },
+          {
+            "name": "Why not guess",
+            "says": "Guessing by the closest date gets 12% of the matches wrong"
+          }
+        ]
+      }
     },
     {
       "name": "The gas tenders nobody enters",
