@@ -219,7 +219,7 @@ a { color: inherit; }
       </div>
       <ul class="tally" aria-label="Projects by tool">
         <li><a href="#projects" data-show="SQL"><strong>13</strong> SQL</a></li>
-        <li><a href="#projects" data-show="Power BI"><strong>6</strong> Power BI</a></li>
+        <li><a href="#projects" data-show="Power BI"><strong>7</strong> Power BI</a></li>
         <li><a href="#projects" data-show="Python"><strong>4</strong> Python</a></li>
         <li><a href="#projects" data-show="Tableau"><strong>2</strong> Tableau</a></li>
       </ul>
@@ -247,7 +247,7 @@ a { color: inherit; }
     <div class="chips" role="group" aria-label="Show projects" hidden>
       <button class="chip" type="button" data-show="All" aria-pressed="true">All <span>19</span></button>
       <button class="chip" type="button" data-show="SQL" aria-pressed="false">SQL <span>13</span></button>
-      <button class="chip" type="button" data-show="Power BI" aria-pressed="false">Power BI <span>6</span></button>
+      <button class="chip" type="button" data-show="Power BI" aria-pressed="false">Power BI <span>7</span></button>
       <button class="chip" type="button" data-show="Python" aria-pressed="false">Python <span>4</span></button>
       <button class="chip" type="button" data-show="Tableau" aria-pressed="false">Tableau <span>2</span></button>
       <button class="chip" type="button" data-show="Finance and banking" aria-pressed="false">Finance and banking <span>10</span></button>
@@ -420,6 +420,27 @@ a { color: inherit; }
       </div>
     </div>
   </article>
+  <article class="band tone-1" data-fields="SQL|Power BI|Customers">
+    <div class="band__in">
+      <div class="band__text">
+        <h3>Can this test be trusted?</h3>
+        <p class="lead">Checks whether A/B tests really showed their versions to equal numbers of people.</p>
+        <p class="result"><strong>15%</strong> of 32,485 real headline tests fail that basic fairness check.</p>
+        <p class="note">98% of the failures sit in one 200-day block. The query dated it to within a day of the owners’ own announcement.</p>
+        <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/AB-Test-Audit-SQL">See the code<span class="sr">: Can this test be trusted?</span></a>
+      </div>
+      <div class="scene" data-scene="split" role="img" aria-label="A fork deals balls into tubes A and B; A gets seven, B only four, and a cross appears"><img src="posters/split.webp" alt="" width="1200" height="800" loading="lazy"></div>
+      <div class="report" role="group" aria-label="Power BI pages: Can this test be trusted?">
+        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Fair split</button><button class="chip" type="button" aria-pressed="false">Daily checks</button><button class="chip" type="button" aria-pressed="false">Many versions</button></div><a href="https://github.com/kate-solo/AB-Test-Audit-SQL#power-bi-report">Get the Power BI file<span class="sr">: Can this test be trusted?</span></a></div>
+        <ul class="report__track">
+          <li><a href="reports/split-1-2000.webp"><img src="reports/split-1-1000.webp" srcset="reports/split-1-1000.webp 1000w, reports/split-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Fair split”: 15% of real tests should not be trusted; 98% of them sit in one block of 200 days" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/split-2-2000.webp"><img src="reports/split-2-1000.webp" srcset="reports/split-2-1000.webp 1000w, reports/split-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Daily checks”: Half of the early wins were gone on the last day" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/split-3-2000.webp"><img src="reports/split-3-1000.webp" srcset="reports/split-3-1000.webp 1000w, reports/split-3-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Many versions”: 39% of winners fade once every pair is counted" width="2000" height="1122" loading="lazy"></a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
 <div class="tiles">
   <article class="tile tone-3" data-fields="SQL|Finance and banking">
     <div class="tile__in">
@@ -471,19 +492,6 @@ a { color: inherit; }
         <a class="btn btn--primary" href="https://github.com/kate-solo/Procurement-Red-Flags-SQL">See the code<span class="sr">: The gas tenders nobody enters</span></a>
       </div>
       <div class="scene" data-scene="bidders" role="img" aria-label="Three suppliers step up and bid for electricity; the three places in front of the gas flame stay empty"><img src="posters/bidders.webp" alt="" width="1200" height="800" loading="lazy"></div>
-    </div>
-  </article>
-  <article class="tile tone-1" data-fields="SQL|Customers">
-    <div class="tile__in">
-      <div class="band__text">
-        <h3>Can this test be trusted?</h3>
-        <p class="lead">Checks whether A/B tests really showed their versions to equal numbers of people.</p>
-        <p class="result"><strong>15%</strong> of 32,485 real headline tests fail that basic fairness check.</p>
-        <p class="note">98% of the failures sit in one 200-day block. The query dated it to within a day of the owners’ own announcement.</p>
-        <p class="note">Made with SQL, DuckDB, dbt.</p>
-        <a class="btn btn--primary" href="https://github.com/kate-solo/AB-Test-Audit-SQL">See the code<span class="sr">: Can this test be trusted?</span></a>
-      </div>
-      <div class="scene" data-scene="split" role="img" aria-label="A fork deals balls into tubes A and B; A gets seven, B only four, and a cross appears"><img src="posters/split.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
   <article class="tile tone-2" data-fields="SQL|Finance and banking">

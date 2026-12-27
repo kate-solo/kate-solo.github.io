@@ -402,12 +402,34 @@
       "tools": [
         "SQL",
         "DuckDB",
-        "dbt"
+        "dbt",
+        "Power BI"
       ],
       "fields": [
         "SQL",
+        "Power BI",
         "Customers"
-      ]
+      ],
+      "wide": true,
+      "report": {
+        "tool": "Power BI",
+        "at": "power-bi-report",
+        "picture": "split",
+        "pages": [
+          {
+            "name": "Fair split",
+            "says": "15% of real tests should not be trusted; 98% of them sit in one block of 200 days"
+          },
+          {
+            "name": "Daily checks",
+            "says": "Half of the early wins were gone on the last day"
+          },
+          {
+            "name": "Many versions",
+            "says": "39% of winners fade once every pair is counted"
+          }
+        ]
+      }
     },
     {
       "name": "Fewer false alarms",
