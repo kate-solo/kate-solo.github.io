@@ -124,7 +124,7 @@
       }
     },
     {
-      "name": "Which customers to keep",
+      "name": "Churn analysis: which customers to keep",
       "url": "https://github.com/kate-solo/Insurance-Churn-Value-SQL",
       "scene": "leavers",
       "scene_text": "People walk out through a door; most carry a plus coin, about one in four a minus",
@@ -316,7 +316,7 @@
       }
     },
     {
-      "name": "Which late loans to call first",
+      "name": "Loan ageing 30/60/90: which late loans to call first",
       "url": "https://github.com/kate-solo/Loan-Delinquency-Aging-SQL",
       "scene": "aging",
       "scene_text": "Two piles of ten coins stand at 30 days late; seven payroll-loan coins slide on to 60 days, but only four car-loan coins do",
@@ -327,12 +327,34 @@
       "tools": [
         "SQL",
         "DuckDB",
-        "dbt"
+        "dbt",
+        "Power BI"
       ],
       "fields": [
         "SQL",
+        "Power BI",
         "Finance and banking"
-      ]
+      ],
+      "wide": true,
+      "report": {
+        "tool": "Power BI",
+        "at": "power-bi-report",
+        "picture": "ageing",
+        "pages": [
+          {
+            "name": "30, 60, 90",
+            "says": "Payroll loans are rarely late, but 72% of the late money slides on"
+          },
+          {
+            "name": "Call list",
+            "says": "2.6 times as much payroll money as car money is likely to pass 90 days"
+          },
+          {
+            "name": "Since 2015",
+            "says": "Late about as often as in 2015, but 62% now slides on instead of 52%"
+          }
+        ]
+      }
     },
     {
       "name": "Payments that skip controls",
@@ -413,7 +435,7 @@
       ]
     },
     {
-      "name": "Can this test be trusted?",
+      "name": "A/B testing: can this test be trusted?",
       "url": "https://github.com/kate-solo/AB-Test-Audit-SQL",
       "scene": "split",
       "scene_text": "A fork deals balls into tubes A and B; A gets seven, B only four, and a cross appears",

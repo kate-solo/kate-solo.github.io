@@ -219,7 +219,7 @@ a { color: inherit; }
       </div>
       <ul class="tally" aria-label="Projects by tool">
         <li><a href="#projects" data-show="SQL"><strong>13</strong> SQL</a></li>
-        <li><a href="#projects" data-show="Power BI"><strong>8</strong> Power BI</a></li>
+        <li><a href="#projects" data-show="Power BI"><strong>9</strong> Power BI</a></li>
         <li><a href="#projects" data-show="Python"><strong>4</strong> Python</a></li>
         <li><a href="#projects" data-show="Tableau"><strong>2</strong> Tableau</a></li>
       </ul>
@@ -247,7 +247,7 @@ a { color: inherit; }
     <div class="chips" role="group" aria-label="Show projects" hidden>
       <button class="chip" type="button" data-show="All" aria-pressed="true">All <span>19</span></button>
       <button class="chip" type="button" data-show="SQL" aria-pressed="false">SQL <span>13</span></button>
-      <button class="chip" type="button" data-show="Power BI" aria-pressed="false">Power BI <span>8</span></button>
+      <button class="chip" type="button" data-show="Power BI" aria-pressed="false">Power BI <span>9</span></button>
       <button class="chip" type="button" data-show="Python" aria-pressed="false">Python <span>4</span></button>
       <button class="chip" type="button" data-show="Tableau" aria-pressed="false">Tableau <span>2</span></button>
       <button class="chip" type="button" data-show="Finance and banking" aria-pressed="false">Finance and banking <span>10</span></button>
@@ -320,16 +320,16 @@ a { color: inherit; }
   <article class="band tone-4" data-fields="SQL|Power BI|Customers">
     <div class="band__in">
       <div class="band__text">
-        <h3>Which customers to keep</h3>
+        <h3>Churn analysis: which customers to keep</h3>
         <p class="lead">Checks whether the car insurance customers who left had brought in money.</p>
         <p class="result"><strong>23%</strong> of the policies that ended had cost the insurer more than was paid for them.</p>
         <p class="note">14,968 ended policies. A quick look at the file gives 5%, because most of those years never started.</p>
         <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
-        <a class="btn btn--primary" href="https://github.com/kate-solo/Insurance-Churn-Value-SQL">See the code<span class="sr">: Which customers to keep</span></a>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/Insurance-Churn-Value-SQL">See the code<span class="sr">: Churn analysis: which customers to keep</span></a>
       </div>
       <div class="scene" data-scene="leavers" role="img" aria-label="People walk out through a door; most carry a plus coin, about one in four a minus"><img src="posters/leavers.webp" alt="" width="1200" height="800" loading="lazy"></div>
-      <div class="report" role="group" aria-label="Power BI pages: Which customers to keep">
-        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Overview</button><button class="chip" type="button" aria-pressed="false">Who leaves</button><button class="chip" type="button" aria-pressed="false">Decision</button></div><a href="https://github.com/kate-solo/Insurance-Churn-Value-SQL#power-bi-report">Get the Power BI file<span class="sr">: Which customers to keep</span></a></div>
+      <div class="report" role="group" aria-label="Power BI pages: Churn analysis: which customers to keep">
+        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Overview</button><button class="chip" type="button" aria-pressed="false">Who leaves</button><button class="chip" type="button" aria-pressed="false">Decision</button></div><a href="https://github.com/kate-solo/Insurance-Churn-Value-SQL#power-bi-report">Get the Power BI file<span class="sr">: Churn analysis: which customers to keep</span></a></div>
         <ul class="report__track">
           <li><a href="reports/insurance-1-2000.webp"><img src="reports/insurance-1-1000.webp" srcset="reports/insurance-1-1000.webp 1000w, reports/insurance-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Overview”: About one leaver in four had cost more than they paid" width="2000" height="1122" loading="lazy"></a></li>
           <li><a href="reports/insurance-2-2000.webp"><img src="reports/insurance-2-1000.webp" srcset="reports/insurance-2-1000.webp 1000w, reports/insurance-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Who leaves”: Broker customers leave more often and bring less" width="2000" height="1122" loading="lazy"></a></li>
@@ -420,6 +420,27 @@ a { color: inherit; }
       </div>
     </div>
   </article>
+  <article class="band tone-3" data-fields="SQL|Power BI|Finance and banking">
+    <div class="band__in">
+      <div class="band__text">
+        <h3>Loan ageing 30/60/90: which late loans to call first</h3>
+        <p class="lead">Follows loans that are 30, 60 and 90 days late, and shows which ones a bank should call first.</p>
+        <p class="result"><strong>72%</strong> of late payroll-loan money slides from 30 to 60 days late within a month. For car loans it is 42%, although they are late far more often.</p>
+        <p class="note">142 months of public data from every supervised lender in Colombia. It holds in all 12 years and inside all 7 lenders with enough of both loans.</p>
+        <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/Loan-Delinquency-Aging-SQL">See the code<span class="sr">: Loan ageing 30/60/90: which late loans to call first</span></a>
+      </div>
+      <div class="scene" data-scene="aging" role="img" aria-label="Two piles of ten coins stand at 30 days late; seven payroll-loan coins slide on to 60 days, but only four car-loan coins do"><img src="posters/aging.webp" alt="" width="1200" height="800" loading="lazy"></div>
+      <div class="report" role="group" aria-label="Power BI pages: Loan ageing 30/60/90: which late loans to call first">
+        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">30, 60, 90</button><button class="chip" type="button" aria-pressed="false">Call list</button><button class="chip" type="button" aria-pressed="false">Since 2015</button></div><a href="https://github.com/kate-solo/Loan-Delinquency-Aging-SQL#power-bi-report">Get the Power BI file<span class="sr">: Loan ageing 30/60/90: which late loans to call first</span></a></div>
+        <ul class="report__track">
+          <li><a href="reports/ageing-1-2000.webp"><img src="reports/ageing-1-1000.webp" srcset="reports/ageing-1-1000.webp 1000w, reports/ageing-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “30, 60, 90”: Payroll loans are rarely late, but 72% of the late money slides on" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/ageing-2-2000.webp"><img src="reports/ageing-2-1000.webp" srcset="reports/ageing-2-1000.webp 1000w, reports/ageing-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Call list”: 2.6 times as much payroll money as car money is likely to pass 90 days" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/ageing-3-2000.webp"><img src="reports/ageing-3-1000.webp" srcset="reports/ageing-3-1000.webp 1000w, reports/ageing-3-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Since 2015”: Late about as often as in 2015, but 62% now slides on instead of 52%" width="2000" height="1122" loading="lazy"></a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
   <article class="band tone-5" data-fields="SQL|Power BI|Finance and banking">
     <div class="band__in">
       <div class="band__text">
@@ -444,16 +465,16 @@ a { color: inherit; }
   <article class="band tone-1" data-fields="SQL|Power BI|Customers">
     <div class="band__in">
       <div class="band__text">
-        <h3>Can this test be trusted?</h3>
+        <h3>A/B testing: can this test be trusted?</h3>
         <p class="lead">Checks whether A/B tests really showed their versions to equal numbers of people.</p>
         <p class="result"><strong>15%</strong> of 32,485 real headline tests fail that basic fairness check.</p>
         <p class="note">98% of the failures sit in one 200-day block. The query dated it to within a day of the owners’ own announcement.</p>
         <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
-        <a class="btn btn--primary" href="https://github.com/kate-solo/AB-Test-Audit-SQL">See the code<span class="sr">: Can this test be trusted?</span></a>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/AB-Test-Audit-SQL">See the code<span class="sr">: A/B testing: can this test be trusted?</span></a>
       </div>
       <div class="scene" data-scene="split" role="img" aria-label="A fork deals balls into tubes A and B; A gets seven, B only four, and a cross appears"><img src="posters/split.webp" alt="" width="1200" height="800" loading="lazy"></div>
-      <div class="report" role="group" aria-label="Power BI pages: Can this test be trusted?">
-        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Fair split</button><button class="chip" type="button" aria-pressed="false">Daily checks</button><button class="chip" type="button" aria-pressed="false">Many versions</button></div><a href="https://github.com/kate-solo/AB-Test-Audit-SQL#power-bi-report">Get the Power BI file<span class="sr">: Can this test be trusted?</span></a></div>
+      <div class="report" role="group" aria-label="Power BI pages: A/B testing: can this test be trusted?">
+        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Fair split</button><button class="chip" type="button" aria-pressed="false">Daily checks</button><button class="chip" type="button" aria-pressed="false">Many versions</button></div><a href="https://github.com/kate-solo/AB-Test-Audit-SQL#power-bi-report">Get the Power BI file<span class="sr">: A/B testing: can this test be trusted?</span></a></div>
         <ul class="report__track">
           <li><a href="reports/split-1-2000.webp"><img src="reports/split-1-1000.webp" srcset="reports/split-1-1000.webp 1000w, reports/split-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Fair split”: 15% of real tests should not be trusted; 98% of them sit in one block of 200 days" width="2000" height="1122" loading="lazy"></a></li>
           <li><a href="reports/split-2-2000.webp"><img src="reports/split-2-1000.webp" srcset="reports/split-2-1000.webp 1000w, reports/split-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Daily checks”: Half of the early wins were gone on the last day" width="2000" height="1122" loading="lazy"></a></li>
@@ -463,19 +484,6 @@ a { color: inherit; }
     </div>
   </article>
 <div class="tiles">
-  <article class="tile tone-3" data-fields="SQL|Finance and banking">
-    <div class="tile__in">
-      <div class="band__text">
-        <h3>Which late loans to call first</h3>
-        <p class="lead">Follows loans that are 30, 60 and 90 days late, and shows which ones a bank should call first.</p>
-        <p class="result"><strong>72%</strong> of late payroll-loan money slides from 30 to 60 days late within a month. For car loans it is 42%, although they are late far more often.</p>
-        <p class="note">142 months of public data from every supervised lender in Colombia. It holds in all 12 years and inside all 7 lenders with enough of both loans.</p>
-        <p class="note">Made with SQL, DuckDB, dbt.</p>
-        <a class="btn btn--primary" href="https://github.com/kate-solo/Loan-Delinquency-Aging-SQL">See the code<span class="sr">: Which late loans to call first</span></a>
-      </div>
-      <div class="scene" data-scene="aging" role="img" aria-label="Two piles of ten coins stand at 30 days late; seven payroll-loan coins slide on to 60 days, but only four car-loan coins do"><img src="posters/aging.webp" alt="" width="1200" height="800" loading="lazy"></div>
-    </div>
-  </article>
   <article class="tile tone-4" data-fields="SQL|Finance and banking">
     <div class="tile__in">
       <div class="band__text">
