@@ -1,6 +1,129 @@
 {
   "main": [
     {
+      "name": "Churn analysis: which customers to keep",
+      "url": "https://github.com/kate-solo/Insurance-Churn-Value-SQL",
+      "scene": "leavers",
+      "scene_text": "People walk out through a door; most carry a plus coin, about one in four a minus",
+      "problem": "Checks whether the car insurance customers who left had brought in money.",
+      "result": "23%",
+      "means": "of the policies that ended had cost the insurer more than was paid for them.",
+      "note": "14,968 ended policies. A quick look at the file gives 5%, because most of those years never started.",
+      "tools": [
+        "SQL",
+        "DuckDB",
+        "dbt",
+        "Power BI"
+      ],
+      "fields": [
+        "SQL",
+        "Power BI",
+        "Customers"
+      ],
+      "report": {
+        "tool": "Power BI",
+        "at": "power-bi-report",
+        "picture": "insurance",
+        "pages": [
+          {
+            "name": "Overview",
+            "says": "About one leaver in four had cost more than they paid"
+          },
+          {
+            "name": "Who leaves",
+            "says": "Broker customers leave more often and bring less"
+          },
+          {
+            "name": "Decision",
+            "says": "Start with long-standing broker customers"
+          }
+        ]
+      },
+      "wide": true
+    },
+    {
+      "name": "A/B testing: can this test be trusted?",
+      "url": "https://github.com/kate-solo/AB-Test-Audit-SQL",
+      "scene": "split",
+      "scene_text": "A fork deals balls into tubes A and B; A gets seven, B only four, and a cross appears",
+      "problem": "Checks whether A/B tests really showed their versions to equal numbers of people.",
+      "result": "15%",
+      "means": "of 32,485 real headline tests fail that basic fairness check.",
+      "note": "98% of the failures sit in one 200-day block. The query dated it to within a day of the owners’ own announcement.",
+      "tools": [
+        "SQL",
+        "DuckDB",
+        "dbt",
+        "Power BI"
+      ],
+      "fields": [
+        "SQL",
+        "Power BI",
+        "Customers"
+      ],
+      "wide": true,
+      "report": {
+        "tool": "Power BI",
+        "at": "power-bi-report",
+        "picture": "split",
+        "pages": [
+          {
+            "name": "Fair split",
+            "says": "15% of real tests should not be trusted; 98% of them sit in one block of 200 days"
+          },
+          {
+            "name": "Daily checks",
+            "says": "Half of the early wins were gone on the last day"
+          },
+          {
+            "name": "Many versions",
+            "says": "39% of winners fade once every pair is counted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Loan ageing 30/60/90: which late loans to call first",
+      "url": "https://github.com/kate-solo/Loan-Delinquency-Aging-SQL",
+      "scene": "aging",
+      "scene_text": "Two piles of ten coins stand at 30 days late; seven payroll-loan coins slide on to 60 days, but only four car-loan coins do",
+      "problem": "Follows loans that are 30, 60 and 90 days late, and shows which ones a bank should call first.",
+      "result": "72%",
+      "means": "of late payroll-loan money slides from 30 to 60 days late within a month. For car loans it is 42%, although they are late far more often.",
+      "note": "142 months of public data from every supervised lender in Colombia. It holds in all 12 years and inside all 7 lenders with enough of both loans.",
+      "tools": [
+        "SQL",
+        "DuckDB",
+        "dbt",
+        "Power BI"
+      ],
+      "fields": [
+        "SQL",
+        "Power BI",
+        "Finance and banking"
+      ],
+      "wide": true,
+      "report": {
+        "tool": "Power BI",
+        "at": "power-bi-report",
+        "picture": "ageing",
+        "pages": [
+          {
+            "name": "30, 60, 90",
+            "says": "Payroll loans are rarely late, but 72% of the late money slides on"
+          },
+          {
+            "name": "Call list",
+            "says": "2.6 times as much payroll money as car money is likely to pass 90 days"
+          },
+          {
+            "name": "Since 2015",
+            "says": "Late about as often as in 2015, but 62% now slides on instead of 52%"
+          }
+        ]
+      }
+    },
+    {
       "name": "Budgets that miss every year",
       "url": "https://github.com/kate-solo/Budget-vs-Actual-SQL",
       "scene": "darts",
@@ -122,47 +245,6 @@
           }
         ]
       }
-    },
-    {
-      "name": "Churn analysis: which customers to keep",
-      "url": "https://github.com/kate-solo/Insurance-Churn-Value-SQL",
-      "scene": "leavers",
-      "scene_text": "People walk out through a door; most carry a plus coin, about one in four a minus",
-      "problem": "Checks whether the car insurance customers who left had brought in money.",
-      "result": "23%",
-      "means": "of the policies that ended had cost the insurer more than was paid for them.",
-      "note": "14,968 ended policies. A quick look at the file gives 5%, because most of those years never started.",
-      "tools": [
-        "SQL",
-        "DuckDB",
-        "dbt",
-        "Power BI"
-      ],
-      "fields": [
-        "SQL",
-        "Power BI",
-        "Customers"
-      ],
-      "report": {
-        "tool": "Power BI",
-        "at": "power-bi-report",
-        "picture": "insurance",
-        "pages": [
-          {
-            "name": "Overview",
-            "says": "About one leaver in four had cost more than they paid"
-          },
-          {
-            "name": "Who leaves",
-            "says": "Broker customers leave more often and bring less"
-          },
-          {
-            "name": "Decision",
-            "says": "Start with long-standing broker customers"
-          }
-        ]
-      },
-      "wide": true
     },
     {
       "name": "Where bank loans get worse",
@@ -316,47 +398,6 @@
       }
     },
     {
-      "name": "Loan ageing 30/60/90: which late loans to call first",
-      "url": "https://github.com/kate-solo/Loan-Delinquency-Aging-SQL",
-      "scene": "aging",
-      "scene_text": "Two piles of ten coins stand at 30 days late; seven payroll-loan coins slide on to 60 days, but only four car-loan coins do",
-      "problem": "Follows loans that are 30, 60 and 90 days late, and shows which ones a bank should call first.",
-      "result": "72%",
-      "means": "of late payroll-loan money slides from 30 to 60 days late within a month. For car loans it is 42%, although they are late far more often.",
-      "note": "142 months of public data from every supervised lender in Colombia. It holds in all 12 years and inside all 7 lenders with enough of both loans.",
-      "tools": [
-        "SQL",
-        "DuckDB",
-        "dbt",
-        "Power BI"
-      ],
-      "fields": [
-        "SQL",
-        "Power BI",
-        "Finance and banking"
-      ],
-      "wide": true,
-      "report": {
-        "tool": "Power BI",
-        "at": "power-bi-report",
-        "picture": "ageing",
-        "pages": [
-          {
-            "name": "30, 60, 90",
-            "says": "Payroll loans are rarely late, but 72% of the late money slides on"
-          },
-          {
-            "name": "Call list",
-            "says": "2.6 times as much payroll money as car money is likely to pass 90 days"
-          },
-          {
-            "name": "Since 2015",
-            "says": "Late about as often as in 2015, but 62% now slides on instead of 52%"
-          }
-        ]
-      }
-    },
-    {
       "name": "Payments that skip controls",
       "url": "https://github.com/kate-solo/Purchase-to-Pay-Controls-SQL",
       "scene": "match",
@@ -433,47 +474,6 @@
       "fields": [
         "SQL"
       ]
-    },
-    {
-      "name": "A/B testing: can this test be trusted?",
-      "url": "https://github.com/kate-solo/AB-Test-Audit-SQL",
-      "scene": "split",
-      "scene_text": "A fork deals balls into tubes A and B; A gets seven, B only four, and a cross appears",
-      "problem": "Checks whether A/B tests really showed their versions to equal numbers of people.",
-      "result": "15%",
-      "means": "of 32,485 real headline tests fail that basic fairness check.",
-      "note": "98% of the failures sit in one 200-day block. The query dated it to within a day of the owners’ own announcement.",
-      "tools": [
-        "SQL",
-        "DuckDB",
-        "dbt",
-        "Power BI"
-      ],
-      "fields": [
-        "SQL",
-        "Power BI",
-        "Customers"
-      ],
-      "wide": true,
-      "report": {
-        "tool": "Power BI",
-        "at": "power-bi-report",
-        "picture": "split",
-        "pages": [
-          {
-            "name": "Fair split",
-            "says": "15% of real tests should not be trusted; 98% of them sit in one block of 200 days"
-          },
-          {
-            "name": "Daily checks",
-            "says": "Half of the early wins were gone on the last day"
-          },
-          {
-            "name": "Many versions",
-            "says": "39% of winners fade once every pair is counted"
-          }
-        ]
-      }
     },
     {
       "name": "Fewer false alarms",

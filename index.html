@@ -254,70 +254,7 @@ a { color: inherit; }
       <button class="chip" type="button" data-show="Customers" aria-pressed="false">Customers <span>2</span></button>
     </div>
   </div>
-  <article class="band tone-1" data-fields="SQL|Power BI|Finance and banking">
-    <div class="band__in">
-      <div class="band__text">
-        <h3>Budgets that miss every year</h3>
-        <p class="lead">Finds which budget lines of Dutch municipalities miss their plan again and again.</p>
-        <p class="result"><strong>40%</strong> of the 2023 to 2025 spending budget sat on lines that missed by 5% or more in the same direction three years in a row.</p>
-        <p class="note">Almost all of that is overspending. If one year said nothing about the next, about 23% would miss like this.</p>
-        <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
-        <a class="btn btn--primary" href="https://github.com/kate-solo/Budget-vs-Actual-SQL">See the code<span class="sr">: Budgets that miss every year</span></a>
-      </div>
-      <div class="scene" data-scene="darts" role="img" aria-label="Three darts marked 2023, 2024 and 2025 all land on the same side of the bullseye"><img src="posters/darts.webp" alt="" width="1200" height="800" loading="lazy"></div>
-      <div class="report" role="group" aria-label="Power BI pages: Budgets that miss every year">
-        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Year end</button><button class="chip" type="button" aria-pressed="false">Cost types</button><button class="chip" type="button" aria-pressed="false">Repeat misses</button></div><a href="https://github.com/kate-solo/Budget-vs-Actual-SQL#power-bi-report">Get the Power BI file<span class="sr">: Budgets that miss every year</span></a></div>
-        <ul class="report__track">
-          <li><a href="reports/budget-1-2000.webp"><img src="reports/budget-1-1000.webp" srcset="reports/budget-1-1000.webp 1000w, reports/budget-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Year end”: Costs ended 6.6% over budget; extra income more than covered it" width="2000" height="1122" loading="lazy"></a></li>
-          <li><a href="reports/budget-2-2000.webp"><img src="reports/budget-2-1000.webp" srcset="reports/budget-2-1000.webp 1000w, reports/budget-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Cost types”: Hired staff leads: actual is about three times the budget every year" width="2000" height="1122" loading="lazy"></a></li>
-          <li><a href="reports/budget-3-2000.webp"><img src="reports/budget-3-1000.webp" srcset="reports/budget-3-1000.webp 1000w, reports/budget-3-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Repeat misses”: 40% of the spending budget missed the same way three years in a row" width="2000" height="1122" loading="lazy"></a></li>
-        </ul>
-      </div>
-    </div>
-  </article>
-  <article class="band tone-2" data-fields="SQL|Power BI|Finance and banking">
-    <div class="band__in">
-      <div class="band__text">
-        <h3>Which loan years went bad</h3>
-        <p class="lead">Compares lending years at the same loan age, because young loans always look safe.</p>
-        <p class="result"><strong>0.68%</strong> of the money lent in 2023 was written off after 36 months, against 0.13% for 2020.</p>
-        <p class="note">808,187 US small business loans. 2020 had government help; without 2020 and 2021 the best year is 2011, at 0.27%.</p>
-        <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
-        <a class="btn btn--primary" href="https://github.com/kate-solo/Loan-Vintage-Risk-SQL">See the code<span class="sr">: Which loan years went bad</span></a>
-      </div>
-      <div class="scene" data-scene="vintage" role="img" aria-label="Three stacks of written-off coins for 2011, 2020 and 2023 grow while a board counts to 36 months; 2023 ends highest"><img src="posters/vintage.webp" alt="" width="1200" height="800" loading="lazy"></div>
-      <div class="report" role="group" aria-label="Power BI pages: Which loan years went bad">
-        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Vintages</button><button class="chip" type="button" aria-pressed="false">Segments</button><button class="chip" type="button" aria-pressed="false">Early signs</button></div><a href="https://github.com/kate-solo/Loan-Vintage-Risk-SQL#power-bi-report">Get the Power BI file<span class="sr">: Which loan years went bad</span></a></div>
-        <ul class="report__track">
-          <li><a href="reports/loans-1-2000.webp"><img src="reports/loans-1-1000.webp" srcset="reports/loans-1-1000.webp 1000w, reports/loans-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Vintages”: Measured at the same age, 2023 is the worst year, not one of the best" width="2000" height="1122" loading="lazy"></a></li>
-          <li><a href="reports/loans-2-2000.webp"><img src="reports/loans-2-1000.webp" srcset="reports/loans-2-1000.webp 1000w, reports/loans-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Segments”: 2023 is about twice as bad in every loan size, so the mix does not explain it" width="2000" height="1122" loading="lazy"></a></li>
-          <li><a href="reports/loans-3-2000.webp"><img src="reports/loans-3-1000.webp" srcset="reports/loans-3-1000.webp 1000w, reports/loans-3-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Early signs”: Early losses are a poor alarm for a whole year, but point well to risky segments" width="2000" height="1122" loading="lazy"></a></li>
-        </ul>
-      </div>
-    </div>
-  </article>
-  <article class="band tone-3" data-fields="SQL|Power BI|Finance and banking">
-    <div class="band__in">
-      <div class="band__text">
-        <h3>When big customers pay late</h3>
-        <p class="lead">Looks for the sign that a large UK company will soon pay its suppliers later.</p>
-        <p class="result"><strong>22%</strong> of companies that suddenly pay 10 or more days faster slow down again in their next report. The average risk is 5.3%.</p>
-        <p class="note">Counted on the reports since 2022; over all years it is 21.4%. 117,456 reports from 10,351 companies, and my yearly medians equal the official ones in 7 of 8 years.</p>
-        <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
-        <a class="btn btn--primary" href="https://github.com/kate-solo/Supplier-Payment-Risk-SQL">See the code<span class="sr">: When big customers pay late</span></a>
-      </div>
-      <div class="scene" data-scene="payer" role="img" aria-label="Three stacks of days for one payer: 49 days before, suddenly 29, then 50 again"><img src="posters/payer.webp" alt="" width="1200" height="800" loading="lazy"></div>
-      <div class="report" role="group" aria-label="Power BI pages: When big customers pay late">
-        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Speed</button><button class="chip" type="button" aria-pressed="false">Sectors</button><button class="chip" type="button" aria-pressed="false">Warning signs</button></div><a href="https://github.com/kate-solo/Supplier-Payment-Risk-SQL#power-bi-report">Get the Power BI file<span class="sr">: When big customers pay late</span></a></div>
-        <ul class="report__track">
-          <li><a href="reports/suppliers-1-2000.webp"><img src="reports/suppliers-1-1000.webp" srcset="reports/suppliers-1-1000.webp 1000w, reports/suppliers-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Speed”: The typical payment time fell from 35 days in 2018 to 32 in 2025, but the slowest tenth still needs 57" width="2000" height="1122" loading="lazy"></a></li>
-          <li><a href="reports/suppliers-2-2000.webp"><img src="reports/suppliers-2-1000.webp" srcset="reports/suppliers-2-1000.webp 1000w, reports/suppliers-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Sectors”: Manufacturing still takes 45 days, exactly as in 2018; construction went from 40 to 33" width="2000" height="1122" loading="lazy"></a></li>
-          <li><a href="reports/suppliers-3-2000.webp"><img src="reports/suppliers-3-1000.webp" srcset="reports/suppliers-3-1000.webp 1000w, reports/suppliers-3-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Warning signs”: About one in five companies that suddenly pay 10 or more days faster slow down again in the next report" width="2000" height="1122" loading="lazy"></a></li>
-        </ul>
-      </div>
-    </div>
-  </article>
-  <article class="band tone-4" data-fields="SQL|Power BI|Customers">
+  <article class="band tone-1" data-fields="SQL|Power BI|Customers">
     <div class="band__in">
       <div class="band__text">
         <h3>Churn analysis: which customers to keep</h3>
@@ -338,84 +275,23 @@ a { color: inherit; }
       </div>
     </div>
   </article>
-  <article class="band tone-5" data-fields="SQL|Power BI|Finance and banking">
+  <article class="band tone-2" data-fields="SQL|Power BI|Customers">
     <div class="band__in">
       <div class="band__text">
-        <h3>Where bank loans get worse</h3>
-        <p class="lead">Looks behind the healthy European average for the loans that are getting worse.</p>
-        <p class="result"><strong>3 of 49</strong> combinations of country and loan type got worse on both warning signs, whichever single bank is left out.</p>
-        <p class="note">The clearest is small company loans in France: up in every quarter from September 2024 to June 2025.</p>
+        <h3>A/B testing: can this test be trusted?</h3>
+        <p class="lead">Checks whether A/B tests really showed their versions to equal numbers of people.</p>
+        <p class="result"><strong>15%</strong> of 32,485 real headline tests fail that basic fairness check.</p>
+        <p class="note">98% of the failures sit in one 200-day block. The query dated it to within a day of the owners’ own announcement.</p>
         <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
-        <a class="btn btn--primary" href="https://github.com/kate-solo/EU-Bank-Health-SQL">See the code<span class="sr">: Where bank loans get worse</span></a>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/AB-Test-Audit-SQL">See the code<span class="sr">: A/B testing: can this test be trusted?</span></a>
       </div>
-      <div class="scene" data-scene="banks" role="img" aria-label="A lens moves over a board of 49 columns and three of them rise"><img src="posters/banks.webp" alt="" width="1200" height="800" loading="lazy"></div>
-      <div class="report" role="group" aria-label="Power BI pages: Where bank loans get worse">
-        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Europe</button><button class="chip" type="button" aria-pressed="false">Getting worse</button><button class="chip" type="button" aria-pressed="false">Drill down</button></div><a href="https://github.com/kate-solo/EU-Bank-Health-SQL#power-bi-report">Get the Power BI file<span class="sr">: Where bank loans get worse</span></a></div>
+      <div class="scene" data-scene="split" role="img" aria-label="A fork deals balls into tubes A and B; A gets seven, B only four, and a cross appears"><img src="posters/split.webp" alt="" width="1200" height="800" loading="lazy"></div>
+      <div class="report" role="group" aria-label="Power BI pages: A/B testing: can this test be trusted?">
+        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Fair split</button><button class="chip" type="button" aria-pressed="false">Daily checks</button><button class="chip" type="button" aria-pressed="false">Many versions</button></div><a href="https://github.com/kate-solo/AB-Test-Audit-SQL#power-bi-report">Get the Power BI file<span class="sr">: A/B testing: can this test be trusted?</span></a></div>
         <ul class="report__track">
-          <li><a href="reports/banks-1-2000.webp"><img src="reports/banks-1-1000.webp" srcset="reports/banks-1-1000.webp 1000w, reports/banks-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Europe”: On average the banks look healthy and stable" width="2000" height="1122" loading="lazy"></a></li>
-          <li><a href="reports/banks-2-2000.webp"><img src="reports/banks-2-1000.webp" srcset="reports/banks-2-1000.webp 1000w, reports/banks-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Getting worse”: Behind the average, small company loans in France got worse every quarter" width="2000" height="1122" loading="lazy"></a></li>
-          <li><a href="reports/banks-3-2000.webp"><img src="reports/banks-3-1000.webp" srcset="reports/banks-3-1000.webp 1000w, reports/banks-3-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Drill down”: Is it a trend across banks, or one bank? French small company loans, bank by bank" width="2000" height="1122" loading="lazy"></a></li>
-        </ul>
-      </div>
-    </div>
-  </article>
-  <article class="band tone-6" data-fields="SQL|Power BI">
-    <div class="band__in">
-      <div class="band__text">
-        <h3>What a wrong forecast is worth</h3>
-        <p class="lead">Prices the errors in Germany’s wind and solar forecasts, hour by hour.</p>
-        <p class="result"><strong>7.1%</strong> is the average miss, and it is worth most between 18:00 and 22:00, not at midday when it is largest.</p>
-        <p class="note">2023 to 2025. About €1.2 billion a year at day-ahead prices: a size estimate, not the real bill.</p>
-        <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
-        <a class="btn btn--primary" href="https://github.com/kate-solo/Power-Price-Forecast-SQL">See the code<span class="sr">: What a wrong forecast is worth</span></a>
-      </div>
-      <div class="scene" data-scene="wind" role="img" aria-label="Wind turbines turn; glass forecast bars stand over shorter real ones; the gap is larger at noon, but more coins pile up in the evening"><img src="posters/wind.webp" alt="" width="1200" height="800" loading="lazy"></div>
-      <div class="report" role="group" aria-label="Power BI pages: What a wrong forecast is worth">
-        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Overview</button><button class="chip" type="button" aria-pressed="false">Time of day</button><button class="chip" type="button" aria-pressed="false">Below zero</button></div><a href="https://github.com/kate-solo/Power-Price-Forecast-SQL#power-bi-report">Get the Power BI file<span class="sr">: What a wrong forecast is worth</span></a></div>
-        <ul class="report__track">
-          <li><a href="reports/power-1-2000.webp"><img src="reports/power-1-1000.webp" srcset="reports/power-1-1000.webp 1000w, reports/power-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Overview”: The forecast is off by about 7%, worth over a billion euros a year" width="2000" height="1122" loading="lazy"></a></li>
-          <li><a href="reports/power-2-2000.webp"><img src="reports/power-2-1000.webp" srcset="reports/power-2-1000.webp 1000w, reports/power-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Time of day”: The miss is largest at midday, but worth most in the evening" width="2000" height="1122" loading="lazy"></a></li>
-          <li><a href="reports/power-3-2000.webp"><img src="reports/power-3-1000.webp" srcset="reports/power-3-1000.webp 1000w, reports/power-3-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Below zero”: Offshore wind is hardest to forecast, and negative prices are a separate story" width="2000" height="1122" loading="lazy"></a></li>
-        </ul>
-      </div>
-    </div>
-  </article>
-  <article class="band tone-1" data-fields="Tableau">
-    <div class="band__in">
-      <div class="band__text">
-        <h3>Why people quit</h3>
-        <p class="lead">Shows an HR team, in a Tableau dashboard, who leaves and what those people have in common.</p>
-        <p class="result"><strong>22.8%</strong> of the staff least satisfied with their job left, against 11.3% of the most satisfied.</p>
-        <p class="note">1,470 people in IBM’s HR sample data. Overtime shows an even wider gap: 30.5% against 10.4%. A link, not a proven cause.</p>
-        <p class="note">Made with Tableau, SQL, Python.</p>
-        <a class="btn btn--primary" href="https://github.com/kate-solo/HR-Attrition-Tableau">See the code<span class="sr">: Why people quit</span></a>
-      </div>
-      <div class="scene" data-scene="attrition" role="img" aria-label="Two teams of nine: two people walk out of the unhappy one, one walks out of the happy one"><img src="posters/attrition.webp" alt="" width="1200" height="800" loading="lazy"></div>
-      <div class="report" role="group" aria-label="Tableau pages: Why people quit">
-        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Overview</button><button class="chip" type="button" aria-pressed="false">Drivers</button></div><a href="https://github.com/kate-solo/HR-Attrition-Tableau#open-the-dashboard">Get the Tableau file<span class="sr">: Why people quit</span></a></div>
-        <ul class="report__track">
-          <li><a href="reports/attrition-1-2000.webp"><img src="reports/attrition-1-1000.webp" srcset="reports/attrition-1-1000.webp 1000w, reports/attrition-1-2000.webp 1598w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Tableau page “Overview”: 16.1% of 1,470 people left; sales reps leave most often, and overtime goes with roughly three times the exit rate" width="1598" height="896" loading="lazy"></a></li>
-          <li><a href="reports/attrition-2-2000.webp"><img src="reports/attrition-2-1000.webp" srcset="reports/attrition-2-1000.webp 1000w, reports/attrition-2-2000.webp 1598w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Tableau page “Drivers”: exits run higher with overtime in eight of nine roles, and low scores at work go with more exits" width="1598" height="896" loading="lazy"></a></li>
-        </ul>
-      </div>
-    </div>
-  </article>
-  <article class="band tone-2" data-fields="Tableau">
-    <div class="band__in">
-      <div class="band__text">
-        <h3>Which habits go with good marks</h3>
-        <p class="lead">Compares daily habits of students, in a Tableau dashboard, to see which ones go with better scores.</p>
-        <p class="result"><strong>97.4</strong> points is the average for 6 or more hours of study a day, against 45.6 for under 2 hours.</p>
-        <p class="note">1,000 students in a sample dataset. Sleep, exercise and attendance have weak links with the score. Links, not causes.</p>
-        <p class="note">Made with Tableau, SQL, Python.</p>
-        <a class="btn btn--primary" href="https://github.com/kate-solo/Student-Habits-Tableau">See the code<span class="sr">: Which habits go with good marks</span></a>
-      </div>
-      <div class="scene" data-scene="study" role="img" aria-label="Four students in graduation caps rise on piles of books; more study hours, a higher pile and a higher score"><img src="posters/study.webp" alt="" width="1200" height="800" loading="lazy"></div>
-      <div class="report" role="group" aria-label="Tableau pages: Which habits go with good marks">
-        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Score</button><button class="chip" type="button" aria-pressed="false">Habits</button></div><a href="https://github.com/kate-solo/Student-Habits-Tableau#open-the-dashboard">Get the Tableau file<span class="sr">: Which habits go with good marks</span></a></div>
-        <ul class="report__track">
-          <li><a href="reports/study-1-2000.webp"><img src="reports/study-1-1000.webp" srcset="reports/study-1-1000.webp 1000w, reports/study-1-2000.webp 1598w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Tableau page “Score”: study hours and exam score rise together, correlation +0.83; no other habit tracks the score as closely" width="1598" height="896" loading="lazy"></a></li>
-          <li><a href="reports/study-2-2000.webp"><img src="reports/study-2-1000.webp" srcset="reports/study-2-1000.webp 1000w, reports/study-2-2000.webp 1598w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Tableau page “Habits”: less screen time goes with higher scores at every study level; diet, a job and internet matter little" width="1598" height="896" loading="lazy"></a></li>
+          <li><a href="reports/split-1-2000.webp"><img src="reports/split-1-1000.webp" srcset="reports/split-1-1000.webp 1000w, reports/split-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Fair split”: 15% of real tests should not be trusted; 98% of them sit in one block of 200 days" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/split-2-2000.webp"><img src="reports/split-2-1000.webp" srcset="reports/split-2-1000.webp 1000w, reports/split-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Daily checks”: Half of the early wins were gone on the last day" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/split-3-2000.webp"><img src="reports/split-3-1000.webp" srcset="reports/split-3-1000.webp 1000w, reports/split-3-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Many versions”: 39% of winners fade once every pair is counted" width="2000" height="1122" loading="lazy"></a></li>
         </ul>
       </div>
     </div>
@@ -441,7 +317,152 @@ a { color: inherit; }
       </div>
     </div>
   </article>
+  <article class="band tone-4" data-fields="SQL|Power BI|Finance and banking">
+    <div class="band__in">
+      <div class="band__text">
+        <h3>Budgets that miss every year</h3>
+        <p class="lead">Finds which budget lines of Dutch municipalities miss their plan again and again.</p>
+        <p class="result"><strong>40%</strong> of the 2023 to 2025 spending budget sat on lines that missed by 5% or more in the same direction three years in a row.</p>
+        <p class="note">Almost all of that is overspending. If one year said nothing about the next, about 23% would miss like this.</p>
+        <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/Budget-vs-Actual-SQL">See the code<span class="sr">: Budgets that miss every year</span></a>
+      </div>
+      <div class="scene" data-scene="darts" role="img" aria-label="Three darts marked 2023, 2024 and 2025 all land on the same side of the bullseye"><img src="posters/darts.webp" alt="" width="1200" height="800" loading="lazy"></div>
+      <div class="report" role="group" aria-label="Power BI pages: Budgets that miss every year">
+        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Year end</button><button class="chip" type="button" aria-pressed="false">Cost types</button><button class="chip" type="button" aria-pressed="false">Repeat misses</button></div><a href="https://github.com/kate-solo/Budget-vs-Actual-SQL#power-bi-report">Get the Power BI file<span class="sr">: Budgets that miss every year</span></a></div>
+        <ul class="report__track">
+          <li><a href="reports/budget-1-2000.webp"><img src="reports/budget-1-1000.webp" srcset="reports/budget-1-1000.webp 1000w, reports/budget-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Year end”: Costs ended 6.6% over budget; extra income more than covered it" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/budget-2-2000.webp"><img src="reports/budget-2-1000.webp" srcset="reports/budget-2-1000.webp 1000w, reports/budget-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Cost types”: Hired staff leads: actual is about three times the budget every year" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/budget-3-2000.webp"><img src="reports/budget-3-1000.webp" srcset="reports/budget-3-1000.webp 1000w, reports/budget-3-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Repeat misses”: 40% of the spending budget missed the same way three years in a row" width="2000" height="1122" loading="lazy"></a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
   <article class="band tone-5" data-fields="SQL|Power BI|Finance and banking">
+    <div class="band__in">
+      <div class="band__text">
+        <h3>Which loan years went bad</h3>
+        <p class="lead">Compares lending years at the same loan age, because young loans always look safe.</p>
+        <p class="result"><strong>0.68%</strong> of the money lent in 2023 was written off after 36 months, against 0.13% for 2020.</p>
+        <p class="note">808,187 US small business loans. 2020 had government help; without 2020 and 2021 the best year is 2011, at 0.27%.</p>
+        <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/Loan-Vintage-Risk-SQL">See the code<span class="sr">: Which loan years went bad</span></a>
+      </div>
+      <div class="scene" data-scene="vintage" role="img" aria-label="Three stacks of written-off coins for 2011, 2020 and 2023 grow while a board counts to 36 months; 2023 ends highest"><img src="posters/vintage.webp" alt="" width="1200" height="800" loading="lazy"></div>
+      <div class="report" role="group" aria-label="Power BI pages: Which loan years went bad">
+        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Vintages</button><button class="chip" type="button" aria-pressed="false">Segments</button><button class="chip" type="button" aria-pressed="false">Early signs</button></div><a href="https://github.com/kate-solo/Loan-Vintage-Risk-SQL#power-bi-report">Get the Power BI file<span class="sr">: Which loan years went bad</span></a></div>
+        <ul class="report__track">
+          <li><a href="reports/loans-1-2000.webp"><img src="reports/loans-1-1000.webp" srcset="reports/loans-1-1000.webp 1000w, reports/loans-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Vintages”: Measured at the same age, 2023 is the worst year, not one of the best" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/loans-2-2000.webp"><img src="reports/loans-2-1000.webp" srcset="reports/loans-2-1000.webp 1000w, reports/loans-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Segments”: 2023 is about twice as bad in every loan size, so the mix does not explain it" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/loans-3-2000.webp"><img src="reports/loans-3-1000.webp" srcset="reports/loans-3-1000.webp 1000w, reports/loans-3-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Early signs”: Early losses are a poor alarm for a whole year, but point well to risky segments" width="2000" height="1122" loading="lazy"></a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="band tone-6" data-fields="SQL|Power BI|Finance and banking">
+    <div class="band__in">
+      <div class="band__text">
+        <h3>When big customers pay late</h3>
+        <p class="lead">Looks for the sign that a large UK company will soon pay its suppliers later.</p>
+        <p class="result"><strong>22%</strong> of companies that suddenly pay 10 or more days faster slow down again in their next report. The average risk is 5.3%.</p>
+        <p class="note">Counted on the reports since 2022; over all years it is 21.4%. 117,456 reports from 10,351 companies, and my yearly medians equal the official ones in 7 of 8 years.</p>
+        <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/Supplier-Payment-Risk-SQL">See the code<span class="sr">: When big customers pay late</span></a>
+      </div>
+      <div class="scene" data-scene="payer" role="img" aria-label="Three stacks of days for one payer: 49 days before, suddenly 29, then 50 again"><img src="posters/payer.webp" alt="" width="1200" height="800" loading="lazy"></div>
+      <div class="report" role="group" aria-label="Power BI pages: When big customers pay late">
+        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Speed</button><button class="chip" type="button" aria-pressed="false">Sectors</button><button class="chip" type="button" aria-pressed="false">Warning signs</button></div><a href="https://github.com/kate-solo/Supplier-Payment-Risk-SQL#power-bi-report">Get the Power BI file<span class="sr">: When big customers pay late</span></a></div>
+        <ul class="report__track">
+          <li><a href="reports/suppliers-1-2000.webp"><img src="reports/suppliers-1-1000.webp" srcset="reports/suppliers-1-1000.webp 1000w, reports/suppliers-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Speed”: The typical payment time fell from 35 days in 2018 to 32 in 2025, but the slowest tenth still needs 57" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/suppliers-2-2000.webp"><img src="reports/suppliers-2-1000.webp" srcset="reports/suppliers-2-1000.webp 1000w, reports/suppliers-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Sectors”: Manufacturing still takes 45 days, exactly as in 2018; construction went from 40 to 33" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/suppliers-3-2000.webp"><img src="reports/suppliers-3-1000.webp" srcset="reports/suppliers-3-1000.webp 1000w, reports/suppliers-3-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Warning signs”: About one in five companies that suddenly pay 10 or more days faster slow down again in the next report" width="2000" height="1122" loading="lazy"></a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="band tone-1" data-fields="SQL|Power BI|Finance and banking">
+    <div class="band__in">
+      <div class="band__text">
+        <h3>Where bank loans get worse</h3>
+        <p class="lead">Looks behind the healthy European average for the loans that are getting worse.</p>
+        <p class="result"><strong>3 of 49</strong> combinations of country and loan type got worse on both warning signs, whichever single bank is left out.</p>
+        <p class="note">The clearest is small company loans in France: up in every quarter from September 2024 to June 2025.</p>
+        <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/EU-Bank-Health-SQL">See the code<span class="sr">: Where bank loans get worse</span></a>
+      </div>
+      <div class="scene" data-scene="banks" role="img" aria-label="A lens moves over a board of 49 columns and three of them rise"><img src="posters/banks.webp" alt="" width="1200" height="800" loading="lazy"></div>
+      <div class="report" role="group" aria-label="Power BI pages: Where bank loans get worse">
+        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Europe</button><button class="chip" type="button" aria-pressed="false">Getting worse</button><button class="chip" type="button" aria-pressed="false">Drill down</button></div><a href="https://github.com/kate-solo/EU-Bank-Health-SQL#power-bi-report">Get the Power BI file<span class="sr">: Where bank loans get worse</span></a></div>
+        <ul class="report__track">
+          <li><a href="reports/banks-1-2000.webp"><img src="reports/banks-1-1000.webp" srcset="reports/banks-1-1000.webp 1000w, reports/banks-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Europe”: On average the banks look healthy and stable" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/banks-2-2000.webp"><img src="reports/banks-2-1000.webp" srcset="reports/banks-2-1000.webp 1000w, reports/banks-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Getting worse”: Behind the average, small company loans in France got worse every quarter" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/banks-3-2000.webp"><img src="reports/banks-3-1000.webp" srcset="reports/banks-3-1000.webp 1000w, reports/banks-3-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Drill down”: Is it a trend across banks, or one bank? French small company loans, bank by bank" width="2000" height="1122" loading="lazy"></a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="band tone-2" data-fields="SQL|Power BI">
+    <div class="band__in">
+      <div class="band__text">
+        <h3>What a wrong forecast is worth</h3>
+        <p class="lead">Prices the errors in Germany’s wind and solar forecasts, hour by hour.</p>
+        <p class="result"><strong>7.1%</strong> is the average miss, and it is worth most between 18:00 and 22:00, not at midday when it is largest.</p>
+        <p class="note">2023 to 2025. About €1.2 billion a year at day-ahead prices: a size estimate, not the real bill.</p>
+        <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/Power-Price-Forecast-SQL">See the code<span class="sr">: What a wrong forecast is worth</span></a>
+      </div>
+      <div class="scene" data-scene="wind" role="img" aria-label="Wind turbines turn; glass forecast bars stand over shorter real ones; the gap is larger at noon, but more coins pile up in the evening"><img src="posters/wind.webp" alt="" width="1200" height="800" loading="lazy"></div>
+      <div class="report" role="group" aria-label="Power BI pages: What a wrong forecast is worth">
+        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Overview</button><button class="chip" type="button" aria-pressed="false">Time of day</button><button class="chip" type="button" aria-pressed="false">Below zero</button></div><a href="https://github.com/kate-solo/Power-Price-Forecast-SQL#power-bi-report">Get the Power BI file<span class="sr">: What a wrong forecast is worth</span></a></div>
+        <ul class="report__track">
+          <li><a href="reports/power-1-2000.webp"><img src="reports/power-1-1000.webp" srcset="reports/power-1-1000.webp 1000w, reports/power-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Overview”: The forecast is off by about 7%, worth over a billion euros a year" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/power-2-2000.webp"><img src="reports/power-2-1000.webp" srcset="reports/power-2-1000.webp 1000w, reports/power-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Time of day”: The miss is largest at midday, but worth most in the evening" width="2000" height="1122" loading="lazy"></a></li>
+          <li><a href="reports/power-3-2000.webp"><img src="reports/power-3-1000.webp" srcset="reports/power-3-1000.webp 1000w, reports/power-3-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Below zero”: Offshore wind is hardest to forecast, and negative prices are a separate story" width="2000" height="1122" loading="lazy"></a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="band tone-3" data-fields="Tableau">
+    <div class="band__in">
+      <div class="band__text">
+        <h3>Why people quit</h3>
+        <p class="lead">Shows an HR team, in a Tableau dashboard, who leaves and what those people have in common.</p>
+        <p class="result"><strong>22.8%</strong> of the staff least satisfied with their job left, against 11.3% of the most satisfied.</p>
+        <p class="note">1,470 people in IBM’s HR sample data. Overtime shows an even wider gap: 30.5% against 10.4%. A link, not a proven cause.</p>
+        <p class="note">Made with Tableau, SQL, Python.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/HR-Attrition-Tableau">See the code<span class="sr">: Why people quit</span></a>
+      </div>
+      <div class="scene" data-scene="attrition" role="img" aria-label="Two teams of nine: two people walk out of the unhappy one, one walks out of the happy one"><img src="posters/attrition.webp" alt="" width="1200" height="800" loading="lazy"></div>
+      <div class="report" role="group" aria-label="Tableau pages: Why people quit">
+        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Overview</button><button class="chip" type="button" aria-pressed="false">Drivers</button></div><a href="https://github.com/kate-solo/HR-Attrition-Tableau#open-the-dashboard">Get the Tableau file<span class="sr">: Why people quit</span></a></div>
+        <ul class="report__track">
+          <li><a href="reports/attrition-1-2000.webp"><img src="reports/attrition-1-1000.webp" srcset="reports/attrition-1-1000.webp 1000w, reports/attrition-1-2000.webp 1598w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Tableau page “Overview”: 16.1% of 1,470 people left; sales reps leave most often, and overtime goes with roughly three times the exit rate" width="1598" height="896" loading="lazy"></a></li>
+          <li><a href="reports/attrition-2-2000.webp"><img src="reports/attrition-2-1000.webp" srcset="reports/attrition-2-1000.webp 1000w, reports/attrition-2-2000.webp 1598w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Tableau page “Drivers”: exits run higher with overtime in eight of nine roles, and low scores at work go with more exits" width="1598" height="896" loading="lazy"></a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="band tone-4" data-fields="Tableau">
+    <div class="band__in">
+      <div class="band__text">
+        <h3>Which habits go with good marks</h3>
+        <p class="lead">Compares daily habits of students, in a Tableau dashboard, to see which ones go with better scores.</p>
+        <p class="result"><strong>97.4</strong> points is the average for 6 or more hours of study a day, against 45.6 for under 2 hours.</p>
+        <p class="note">1,000 students in a sample dataset. Sleep, exercise and attendance have weak links with the score. Links, not causes.</p>
+        <p class="note">Made with Tableau, SQL, Python.</p>
+        <a class="btn btn--primary" href="https://github.com/kate-solo/Student-Habits-Tableau">See the code<span class="sr">: Which habits go with good marks</span></a>
+      </div>
+      <div class="scene" data-scene="study" role="img" aria-label="Four students in graduation caps rise on piles of books; more study hours, a higher pile and a higher score"><img src="posters/study.webp" alt="" width="1200" height="800" loading="lazy"></div>
+      <div class="report" role="group" aria-label="Tableau pages: Which habits go with good marks">
+        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Score</button><button class="chip" type="button" aria-pressed="false">Habits</button></div><a href="https://github.com/kate-solo/Student-Habits-Tableau#open-the-dashboard">Get the Tableau file<span class="sr">: Which habits go with good marks</span></a></div>
+        <ul class="report__track">
+          <li><a href="reports/study-1-2000.webp"><img src="reports/study-1-1000.webp" srcset="reports/study-1-1000.webp 1000w, reports/study-1-2000.webp 1598w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Tableau page “Score”: study hours and exam score rise together, correlation +0.83; no other habit tracks the score as closely" width="1598" height="896" loading="lazy"></a></li>
+          <li><a href="reports/study-2-2000.webp"><img src="reports/study-2-1000.webp" srcset="reports/study-2-1000.webp 1000w, reports/study-2-2000.webp 1598w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Tableau page “Habits”: less screen time goes with higher scores at every study level; diet, a job and internet matter little" width="1598" height="896" loading="lazy"></a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <article class="band tone-6" data-fields="SQL|Power BI|Finance and banking">
     <div class="band__in">
       <div class="band__text">
         <h3>Bank reconciliation without guessing</h3>
@@ -462,29 +483,8 @@ a { color: inherit; }
       </div>
     </div>
   </article>
-  <article class="band tone-1" data-fields="SQL|Power BI|Customers">
-    <div class="band__in">
-      <div class="band__text">
-        <h3>A/B testing: can this test be trusted?</h3>
-        <p class="lead">Checks whether A/B tests really showed their versions to equal numbers of people.</p>
-        <p class="result"><strong>15%</strong> of 32,485 real headline tests fail that basic fairness check.</p>
-        <p class="note">98% of the failures sit in one 200-day block. The query dated it to within a day of the owners’ own announcement.</p>
-        <p class="note">Made with SQL, DuckDB, dbt, Power BI.</p>
-        <a class="btn btn--primary" href="https://github.com/kate-solo/AB-Test-Audit-SQL">See the code<span class="sr">: A/B testing: can this test be trusted?</span></a>
-      </div>
-      <div class="scene" data-scene="split" role="img" aria-label="A fork deals balls into tubes A and B; A gets seven, B only four, and a cross appears"><img src="posters/split.webp" alt="" width="1200" height="800" loading="lazy"></div>
-      <div class="report" role="group" aria-label="Power BI pages: A/B testing: can this test be trusted?">
-        <div class="report__bar"><div class="chips" hidden><button class="chip" type="button" aria-pressed="true">Fair split</button><button class="chip" type="button" aria-pressed="false">Daily checks</button><button class="chip" type="button" aria-pressed="false">Many versions</button></div><a href="https://github.com/kate-solo/AB-Test-Audit-SQL#power-bi-report">Get the Power BI file<span class="sr">: A/B testing: can this test be trusted?</span></a></div>
-        <ul class="report__track">
-          <li><a href="reports/split-1-2000.webp"><img src="reports/split-1-1000.webp" srcset="reports/split-1-1000.webp 1000w, reports/split-1-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Fair split”: 15% of real tests should not be trusted; 98% of them sit in one block of 200 days" width="2000" height="1122" loading="lazy"></a></li>
-          <li><a href="reports/split-2-2000.webp"><img src="reports/split-2-1000.webp" srcset="reports/split-2-1000.webp 1000w, reports/split-2-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Daily checks”: Half of the early wins were gone on the last day" width="2000" height="1122" loading="lazy"></a></li>
-          <li><a href="reports/split-3-2000.webp"><img src="reports/split-3-1000.webp" srcset="reports/split-3-1000.webp 1000w, reports/split-3-2000.webp 2000w" sizes="(max-width: 90rem) 84vw, 1168px" alt="Power BI page “Many versions”: 39% of winners fade once every pair is counted" width="2000" height="1122" loading="lazy"></a></li>
-        </ul>
-      </div>
-    </div>
-  </article>
 <div class="tiles">
-  <article class="tile tone-4" data-fields="SQL|Finance and banking">
+  <article class="tile tone-5" data-fields="SQL|Finance and banking">
     <div class="tile__in">
       <div class="band__text">
         <h3>Payments that skip controls</h3>
@@ -497,7 +497,7 @@ a { color: inherit; }
       <div class="scene" data-scene="match" role="img" aria-label="Blocks marked Order, Goods and Invoice click together under a tick; once the goods are missing and a cross appears"><img src="posters/match.webp" alt="" width="1200" height="800" loading="lazy"></div>
     </div>
   </article>
-  <article class="tile tone-6" data-fields="SQL">
+  <article class="tile tone-1" data-fields="SQL">
     <div class="tile__in">
       <div class="band__text">
         <h3>The gas tenders nobody enters</h3>
